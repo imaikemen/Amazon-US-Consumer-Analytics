@@ -1,0 +1,6 @@
+﻿scope_name,lines,units,spend_usd,buyers
+Full Valid Sample (2018-2022),1810793,1971309.0,43125629.76,5026
+Physical Goods Subset (Excl. Digital/Gift Cards),1769451,1927674.0,41759576.94,5023
+Conservative Dedup (Excl. Exact-Tuple Copies),1799431,1959350.0,42948491.44,5026
+"Excl. High-Value Lines (>$2,500)",1810753,1971111.0,42979650.7,5026
+Balanced 5-Year Panel (Active All 5 Years),1684165,1833373.0,40197240.73,3962

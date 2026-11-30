@@ -1,0 +1,183 @@
+﻿{
+    "excel_version":  "16.0",
+    "workbook_path":  "C:\\Users\\hp\\Documents\\Codex\\Amazon-US-Consumer-Analytics\\models\\Amazon_US_Product_Selection_Model.xlsx",
+    "sheet_count":  10,
+    "formula_count":  894,
+    "formula_errors":  [
+
+                       ],
+    "checks_master_status":  "ALL PASS",
+    "base_c1_unit_contribution":  5.4932,
+    "base_c1_peak_wc":  3422.09,
+    "five_input_linkage_tests":  [
+                                     {
+                                         "input_change":  "FX Base 6.66 -\u003e 7.00",
+                                         "before":  5.4932,
+                                         "after":  5.7393,
+                                         "delta":  0.2461,
+                                         "linked":  true
+                                     },
+                                     {
+                                         "input_change":  "C1 Price 22.99 -\u003e 25.99",
+                                         "before":  5.4932,
+                                         "after":  4.1851,
+                                         "delta":  -1.3081,
+                                         "linked":  true
+                                     },
+                                     {
+                                         "input_change":  "C1 COGS CNY 26.0 -\u003e 32.0",
+                                         "before":  5.4932,
+                                         "after":  4.0453,
+                                         "delta":  -1.4478,
+                                         "linked":  true
+                                     },
+                                     {
+                                         "input_change":  "C1 TACOS 14% -\u003e 20%",
+                                         "before":  5.4932,
+                                         "after":  3.8138,
+                                         "delta":  -1.6794,
+                                         "linked":  true
+                                     },
+                                     {
+                                         "input_change":  "C1 MOQ 400 -\u003e 600",
+                                         "before":  3422.0855,
+                                         "after":  4863.1365,
+                                         "delta":  1441.0511,
+                                         "linked":  true
+                                     }
+                                 ],
+    "scenarios_excel_cached":  [
+                                   {
+                                       "candidate_id":  "C1",
+                                       "scenario":  "Optimistic",
+                                       "unit_contribution_usd":  7.9874,
+                                       "contribution_margin_pct":  0.284583,
+                                       "monthly_operating_profit_usd":  2775.22
+                                   },
+                                   {
+                                       "candidate_id":  "C1",
+                                       "scenario":  "Base",
+                                       "unit_contribution_usd":  5.4932,
+                                       "contribution_margin_pct":  0.207677,
+                                       "monthly_operating_profit_usd":  1168.23
+                                   },
+                                   {
+                                       "candidate_id":  "C1",
+                                       "scenario":  "Pessimistic",
+                                       "unit_contribution_usd":  2.3443,
+                                       "contribution_margin_pct":  0.096326,
+                                       "monthly_operating_profit_usd":  91.66
+                                   },
+                                   {
+                                       "candidate_id":  "C2",
+                                       "scenario":  "Optimistic",
+                                       "unit_contribution_usd":  7.3652,
+                                       "contribution_margin_pct":  0.330553,
+                                       "monthly_operating_profit_usd":  3127.99
+                                   },
+                                   {
+                                       "candidate_id":  "C2",
+                                       "scenario":  "Base",
+                                       "unit_contribution_usd":  5.4693,
+                                       "contribution_margin_pct":  0.260438,
+                                       "monthly_operating_profit_usd":  1490.19
+                                   },
+                                   {
+                                       "candidate_id":  "C2",
+                                       "scenario":  "Pessimistic",
+                                       "unit_contribution_usd":  3.0636,
+                                       "contribution_margin_pct":  0.158512,
+                                       "monthly_operating_profit_usd":  291.45
+                                   },
+                                   {
+                                       "candidate_id":  "C3",
+                                       "scenario":  "Optimistic",
+                                       "unit_contribution_usd":  7.8754,
+                                       "contribution_margin_pct":  0.263258,
+                                       "monthly_operating_profit_usd":  2890.16
+                                   },
+                                   {
+                                       "candidate_id":  "C3",
+                                       "scenario":  "Base",
+                                       "unit_contribution_usd":  5.144,
+                                       "contribution_margin_pct":  0.182473,
+                                       "monthly_operating_profit_usd":  1180.34
+                                   },
+                                   {
+                                       "candidate_id":  "C3",
+                                       "scenario":  "Pessimistic",
+                                       "unit_contribution_usd":  1.6939,
+                                       "contribution_margin_pct":  0.065314,
+                                       "monthly_operating_profit_usd":  11.04
+                                   },
+                                   {
+                                       "candidate_id":  "C4",
+                                       "scenario":  "Optimistic",
+                                       "unit_contribution_usd":  3.7924,
+                                       "contribution_margin_pct":  0.139032,
+                                       "monthly_operating_profit_usd":  953.57
+                                   },
+                                   {
+                                       "candidate_id":  "C4",
+                                       "scenario":  "Base",
+                                       "unit_contribution_usd":  1.1281,
+                                       "contribution_margin_pct":  0.04389,
+                                       "monthly_operating_profit_usd":  -11.8
+                                   },
+                                   {
+                                       "candidate_id":  "C4",
+                                       "scenario":  "Pessimistic",
+                                       "unit_contribution_usd":  -2.229,
+                                       "contribution_margin_pct":  -0.094273,
+                                       "monthly_operating_profit_usd":  -527.47
+                                   },
+                                   {
+                                       "candidate_id":  "C5",
+                                       "scenario":  "Optimistic",
+                                       "unit_contribution_usd":  2.5235,
+                                       "contribution_margin_pct":  0.086637,
+                                       "monthly_operating_profit_usd":  446.6
+                                   },
+                                   {
+                                       "candidate_id":  "C5",
+                                       "scenario":  "Base",
+                                       "unit_contribution_usd":  -0.503,
+                                       "contribution_margin_pct":  -0.018332,
+                                       "monthly_operating_profit_usd":  -355.57
+                                   },
+                                   {
+                                       "candidate_id":  "C5",
+                                       "scenario":  "Pessimistic",
+                                       "unit_contribution_usd":  -4.3111,
+                                       "contribution_margin_pct":  -0.170866,
+                                       "monthly_operating_profit_usd":  -691.1
+                                   }
+                               ],
+    "working_capital_peaks":  [
+                                  {
+                                      "candidate_id":  "C1",
+                                      "peak_working_capital_usd":  3422.09,
+                                      "budget_gate":  "PASS"
+                                  },
+                                  {
+                                      "candidate_id":  "C2",
+                                      "peak_working_capital_usd":  2998.02,
+                                      "budget_gate":  "PASS"
+                                  },
+                                  {
+                                      "candidate_id":  "C3",
+                                      "peak_working_capital_usd":  3884.85,
+                                      "budget_gate":  "PASS"
+                                  },
+                                  {
+                                      "candidate_id":  "C4",
+                                      "peak_working_capital_usd":  4355,
+                                      "budget_gate":  "PASS"
+                                  },
+                                  {
+                                      "candidate_id":  "C5",
+                                      "peak_working_capital_usd":  4628.99,
+                                      "budget_gate":  "PASS"
+                                  }
+                              ]
+}

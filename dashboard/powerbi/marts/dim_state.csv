@@ -1,0 +1,54 @@
+﻿state_code,state_name,census_region,census_division,adult_pop_2022
+AK,Alaska,West,Pacific,557060
+AL,Alabama,South,East South Central,3962734
+AR,Arkansas,South,West South Central,2348518
+AZ,Arizona,West,Mountain,5770187
+CA,California,West,Pacific,30523315
+CO,Colorado,West,Mountain,4624351
+CT,Connecticut,Northeast,New England,2895175
+DC,District of Columbia,South,South Atlantic,547328
+DE,Delaware,South,South Atlantic,810269
+FL,Florida,South,South Atlantic,17948469
+GA,Georgia,South,South Atlantic,8402753
+HI,Hawaii,West,Pacific,1142870
+IA,Iowa,Midwest,West North Central,2476028
+ID,Idaho,West,Mountain,1475629
+IL,Illinois,Midwest,East North Central,9861901
+IN,Indiana,Midwest,East North Central,5263114
+KS,Kansas,Midwest,West North Central,2246318
+KY,Kentucky,South,East South Central,3507735
+LA,Louisiana,South,West South Central,3528548
+MA,Massachusetts,Northeast,New England,5644540
+MD,Maryland,South,South Atlantic,4818071
+ME,Maine,Northeast,New England,1137442
+MI,Michigan,Midwest,East North Central,7924418
+MN,Minnesota,Midwest,West North Central,4423022
+MO,Missouri,Midwest,West North Central,4813049
+MS,Mississippi,South,East South Central,2261996
+MT,Montana,West,Mountain,889114
+NC,North Carolina,South,South Atlantic,8404094
+ND,North Dakota,Midwest,West North Central,596486
+NE,Nebraska,Midwest,West North Central,1491246
+NH,New Hampshire,Northeast,New England,1142307
+NJ,New Jersey,Northeast,Middle Atlantic,7267590
+NM,New Mexico,West,Mountain,1653831
+NV,Nevada,West,Mountain,2487994
+NY,New York,Northeast,Middle Atlantic,15687863
+OH,Ohio,Midwest,East North Central,9193508
+OK,Oklahoma,South,West South Central,3066654
+OR,Oregon,West,Pacific,3403149
+PA,Pennsylvania,Northeast,Middle Atlantic,10347543
+RI,Rhode Island,Northeast,New England,889822
+SC,South Carolina,South,South Atlantic,4164762
+SD,South Dakota,Midwest,West North Central,690659
+TN,Tennessee,South,East South Central,5513202
+TX,Texas,South,West South Central,22573234
+UT,Utah,West,Mountain,2449192
+VA,Virginia,South,South Atlantic,6816709
+VT,Vermont,Northeast,New England,532307
+WA,Washington,West,Pacific,6139213
+WI,Wisconsin,Midwest,East North Central,4646910
+WV,West Virginia,South,South Atlantic,1423234
+WY,Wyoming,West,Mountain,451267
+UNKNOWN,Unknown,Unknown / Territory,Unknown / Territory,
+PR,Other / Territory (PR),Unknown / Territory,Unknown / Territory,

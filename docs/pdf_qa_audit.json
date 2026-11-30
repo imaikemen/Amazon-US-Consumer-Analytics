@@ -1,0 +1,18 @@
+{
+  "pdf_path": "reports/Amazon_US_Consumer_Analytics.pdf",
+  "html_source": "reports/Amazon_US_Consumer_Analytics.html",
+  "page_count": 22,
+  "within_25_page_limit": true,
+  "embedded_fonts": [
+    "AAAAAA+MicrosoftYaHei-Bold",
+    "BAAAAA+MicrosoftYaHei",
+    "CAAAAA+NSimSun",
+    "DAAAAA+NSimSun",
+    "EAAAAA+MicrosoftYaHei",
+    "FAAAAA+Consolas"
+  ],
+  "clickable_links": 26,
+  "pdf_bytes": 5141798,
+  "rendered_pages_png": 22,
+  "claims_mapped": 10
+}

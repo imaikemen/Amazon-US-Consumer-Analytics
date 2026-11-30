@@ -1,0 +1,18 @@
+﻿relative_path,description,bytes,sha256,delivery_status,verification_status
+reports/Amazon_US_Consumer_Analytics.pdf,正式22页中文商业分析报告 (PDF),5141798,e97fac534ec18f658c7b680c94ee52321110356efc7748b0d3260068c5e38904,DELIVERED,"VERIFIED (22pp, YaHei embedded, 26 links)"
+reports/Amazon_US_Consumer_Analytics.html,PDF 报告可编辑 HTML 源文件,5539963,ca34d018682b00d032cd086480e846ff36a06afa2009c83fd5516d8c9598579a,DELIVERED,VERIFIED
+models/Amazon_US_Product_Selection_Model.xlsx,10表动态 Excel 选品盈利与13周资金模型,51877,3e08009b0f8f874b0ed00c61408aed7da0afdf6183aff5c2dfe123a605ac34c2,DELIVERED,"VERIFIED (Excel 16.0 COM: 894 formulas, 0 errors, 5-input linked)"
+dashboard/html/index.html,5页离线交互 HTML 看板（本地 Plotly.js，零CDN）,235504,8c5cc02f63c35ebfa427cdad67bd5f65b1b9e1eeeabb71784e1502bc036c935b,DELIVERED,VERIFIED (Chrome desktop 1440px & mobile 430px)
+dashboard/powerbi/README.md,Power BI 聚合集市、DAX 度量库与 M 脚本套件,2124,ace2b9e68654f098a50e7686ec1163d972d5cd5fa156e74f9e79e405d12c17aa,PARTIAL (No local PBI Desktop),VERIFIED (18 CSV marts + DAX + PQ ready)
+sql/01_ods_dwd.sql,DuckDB ODS→DWD 星型数仓建模 SQL,14795,c52fd4d2ff478c38e9dcd9896168d2a43d7650361ee013daea5e526bd2105093,DELIVERED,VERIFIED (17/17 SQL QA PASS)
+sql/02_marts.sql,DuckDB DWS/ADS 核心经营/客群/选品集市 SQL,29769,2874c48009deb58430733209473de741c1fe964dd03751157ea1babf6506adc9,DELIVERED,VERIFIED (95/95 SQL vs Pandas PASS)
+sql/03_qa_checks.sql,DuckDB 自动化数据完整性与对账门禁 SQL,5564,c2b785c609df91b7abb9e185a4cf2e6f61fbea6177d6304df5c03842860cb5d8,DELIVERED,VERIFIED
+sql/mysql8_adapter.sql,MySQL 8.0 适配建表与核心查询 SQL,5354,127d387966ade4ec93867dbd174e98b2b1bcb0282848f9045c11d59d465390e8,PARTIAL (No local MySQL Server),SYNTAX_REVIEWED
+docs/data_manifest.csv,原始与外部宏观数据来源及 SHA-256/MD5 登记表,4177,8fa4b05c6142cdbc281ca999cdfe25af3207a7046e291d19ce14ee834ae1f37c,DELIVERED,VERIFIED
+docs/data_quality_report.md,185万行数据清洗审计与三方对账报告,5124,dd8a02f3198dbaba5aafc119649117e6e3931e81b76d6e62a70e9607c655250e,DELIVERED,VERIFIED
+docs/claim_evidence_map.csv,报告结论-底表-代码-图表全链路映射表,2918,26b836527882880226219bb5097dbb4e863773b26d0207f6a592443239b1bedb,DELIVERED,VERIFIED
+docs/interview_guide.md,求职演示路线、SQL/统计/BI/选品面试问答与简历素材,17425,eed8f226edd51b19d8c2d3ef5dcd691dcb0b41090aa1c0514301dcbdb9f2f1af,DELIVERED,VERIFIED
+docs/author_review_checklist.md,作者面试前亲自复核与参数验算清单,2995,9d40057617a1df1629cc0e2f0771e0d23150878415cbab3ec79a7a54fcc438f0,DELIVERED,VERIFIED
+docs/market_snapshot_template.csv,当前竞品抽样标准24列模板（无伪造数据）,344,7979fc8e724e3c94d399af354533e3b06c7811422746dac7b3b534f6f884183e,DELIVERED,VERIFIED
+notebooks/01_exploratory_and_modeling.ipynb,可复现核心分析与模型验算 Notebook（已实跑含输出）,28143,f1939a35a84b666964d34b92294d0fdb734a9c71ec68e7988daa7f382a3df342,DELIVERED,VERIFIED (nbclient executed)
+README.md,中英双语项目首页与一键复现指南,10696,f7fa978d9b5cc5d8de97c3f6817a11ad251fc172141fe717fbd46bce516efbde,DELIVERED,VERIFIED

@@ -1,0 +1,37 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & Environment
+.env
+*.key
+*.pem
+
+# Raw / Sensitive / Large Local Data (Never publish raw participant records or unverified reviews)
+data/raw/
+data/staging/
+data/processed/
+data/marts/
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# External Cloned/Archived Reference Repos
+references/
+
+# Build & Temporary Outputs
+dist/
+assets/pdf_pages/
+*.tmp
+~$*.xlsx
+logs/*.log
+logs/run_*.json
+
+# OS Artifacts
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+{
+  "clustered_ols": {
+    "model": "OLS on log1p(quarterly_storage_spend_usd) with consumer-clustered robust SE",
+    "n_obs_buyer_quarters": 79472,
+    "n_clusters_consumers": 4950,
+    "r_squared": 0.1619,
+    "adj_r_squared": 0.1618,
+    "zero_spend_share_pct": 83.18,
+    "max_vif": 1.352,
+    "limitation": "Observational association only (non-causal); zero-inflated spend modeled on log1p scale."
+  },
+  "repeat_purchase_prediction": {
+    "task": "Next-90-Day Observed Purchase Prediction (strict temporal split, zero future leakage)",
+    "val_selected_threshold": 0.375,
+    "unseen_user_roc_auc": 0.8945,
+    "unseen_user_pr_auc": 0.9873,
+    "limitation": "Target represents observed purchase within the volunteer sample, NOT verified customer churn or platform-wide retention."
+  }
+}

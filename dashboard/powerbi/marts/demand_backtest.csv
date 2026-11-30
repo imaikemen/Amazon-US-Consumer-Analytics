@@ -1,0 +1,5 @@
+﻿series,model,backtest_window,mae_usd,wape_pct,pi80_coverage_pct,note
+All Sample Monthly Spend,Seasonal Naive (y_{t-12}),2022-01 to 2022-12 (12-step rolling),111957.87,12.52,,In-sample historical backtest only; 2018-2022 volunteer panel NOT extrapolated to 2026.
+All Sample Monthly Spend,Holt-Winters Additive ETS,2022-01 to 2022-12 (12-step rolling),82202.73,9.2,83.3,In-sample historical backtest only; 2018-2022 volunteer panel NOT extrapolated to 2026.
+Home Storage Monthly Spend,Seasonal Naive (y_{t-12}),2022-01 to 2022-12 (12-step rolling),1748.29,12.35,,In-sample historical backtest only; 2018-2022 volunteer panel NOT extrapolated to 2026.
+Home Storage Monthly Spend,Holt-Winters Additive ETS,2022-01 to 2022-12 (12-step rolling),2095.3,14.8,41.7,In-sample historical backtest only; 2018-2022 volunteer panel NOT extrapolated to 2026.

@@ -1,0 +1,4 @@
+﻿candidate_track,purchase_lines,total_units,sample_spend_usd,active_buyers,buyer_penetration_pct,distinct_asins,asin_coverage_pct,weighted_asp,median_unit_price,target_band_10_50_pct,spend_2019,spend_2022,growth_2019_2022_pct,monthly_spend_cv
+Home Storage & Organization,22849,25017.0,563769.84,3433,68.3,13948,99.95,22.54,17.84,72.54,67952.84,169901.55,150.03,0.4477
+Non-Electric Pet Supplies,23025,24932.0,446256.34,2727,54.26,11683,99.99,17.9,12.99,59.14,62261.88,114382.2,83.71,0.3526
+Non-Electric Office Organization,683,786.0,10371.73,435,8.65,336,100.0,13.2,10.99,55.93,1784.98,2764.89,54.9,0.4715

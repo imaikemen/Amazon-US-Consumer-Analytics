@@ -1,0 +1,76 @@
+// ============================================================================
+// Amazon US Consumer Analytics — Core DAX Measure Library
+// Star Schema: single-direction 1:N relationships from dim_date / dim_state /
+// dim_category to fact marts. Zero-denominator safe via DIVIDE().
+// ============================================================================
+
+// --- 01 Demand Overview ---
+Sample Spend (USD) =
+SUM(mart_monthly_trend[sample_spend_usd])
+
+Real Spend (2018 USD) =
+SUM(mart_monthly_trend[real_spend_2018_usd])
+
+Purchase Lines =
+SUM(mart_monthly_trend[purchase_lines])
+
+Total Units =
+SUM(mart_monthly_trend[total_units])
+
+Active Buyers (Annual Grain) =
+SUM(mart_annual_summary[active_buyers])
+
+Spend per Active Buyer =
+DIVIDE([Sample Spend (USD)], [Active Buyers (Annual Grain)], BLANK())
+
+Spend per Purchase Line =
+DIVIDE([Sample Spend (USD)], [Purchase Lines], BLANK())
+
+Weighted ASP =
+DIVIDE([Sample Spend (USD)], [Total Units], BLANK())
+
+Sample Spend YoY % =
+VAR PrevYearSpend = CALCULATE([Sample Spend (USD)], SAMEPERIODLASTYEAR(dim_date[order_date]))
+RETURN DIVIDE([Sample Spend (USD)] - PrevYearSpend, PrevYearSpend, BLANK())
+
+Balanced Panel Spend =
+SUM(mart_monthly_trend[balanced_spend_usd])
+
+// --- 02 Consumer & Retention ---
+RFM High-Value Core Share % =
+DIVIDE(
+    CALCULATE(SUM(mart_rfm_summary[total_spend_usd]), mart_rfm_summary[rfm_segment] = "High-Value Core"),
+    SUM(mart_rfm_summary[total_spend_usd]),
+    BLANK()
+)
+
+Avg Cohort Retention % (Non-Censored) =
+AVERAGEX(
+    FILTER(mart_cohort_retention, NOT(mart_cohort_retention[is_right_censored])),
+    mart_cohort_retention[retention_rate_pct]
+)
+
+// --- 03 Product & Selection ---
+Home Storage Track Spend =
+CALCULATE(
+    SUM(mart_track_comparison[sample_spend_usd]),
+    mart_track_comparison[candidate_track] = "Home Storage & Organization"
+)
+
+Candidate Base Unit Contribution =
+CALCULATE(
+    AVERAGE(economics_scenarios[unit_contribution_usd]),
+    economics_scenarios[scenario] = "Base"
+)
+
+Candidate Base Contribution Margin % =
+CALCULATE(
+    AVERAGE(economics_scenarios[contribution_margin_pct]),
+    economics_scenarios[scenario] = "Base"
+)
+
+Candidate Peak Working Capital =
+CALCULATE(
+    MAX(economics_scenarios[peak_working_capital_usd]),
+    economics_scenarios[scenario] = "Base"
+)

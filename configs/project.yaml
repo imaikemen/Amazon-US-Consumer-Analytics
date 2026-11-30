@@ -1,0 +1,208 @@
+project:
+  name_zh: "亚马逊美国站消费需求分析与跨境电商选品决策"
+  name_en: "Amazon US Consumer Analytics & Cross-border Product Selection"
+  author: "陈凯迪"
+  affiliation: "扬州大学金融专业硕士在读"
+  disclaimer: "个人作品集项目，非亚马逊官方报告、非真实企业委托，所有盈利与资金占用测算均基于透明情景假设。"
+  version: "2.0.0"
+  report_cutoff_date: "2026-12-01"
+  random_seed: 42
+
+paths:
+  raw_dir: "data/raw"
+  external_dir: "data/raw/external"
+  staging_dir: "data/staging"
+  processed_dir: "data/processed"
+  duckdb_path: "data/processed/amazon_analytics.duckdb"
+  marts_dir: "data/marts"
+  evidence_dir: "evidence"
+  charts_dir: "assets/charts"
+  screenshots_dir: "assets/screenshots"
+  pdf_pages_dir: "assets/pdf_pages"
+  dashboard_html_dir: "dashboard/html"
+  powerbi_dir: "dashboard/powerbi"
+  models_dir: "models"
+  reports_dir: "reports"
+  docs_dir: "docs"
+  logs_dir: "logs"
+  dist_dir: "dist"
+
+engine:
+  duckdb_memory_limit: "4GB"
+  duckdb_threads: 4
+  reconciliation_abs_tol_usd: 0.05
+  reconciliation_rel_tol: 0.00001
+
+analysis:
+  start_date: "2018-01-01"
+  end_date: "2022-12-31"
+  min_group_n: 30
+  outlier_line_amount_usd: 2500.0
+  rfm_reference_date: "2022-12-31"
+  rfm_primary_window_months: 12
+  rfm_sensitivity_windows_months: [6, 12, 24]
+  cohort_max_followup_months: 12
+  min_candidate_buyers: 40
+  min_candidate_lines: 60
+  price_bands:
+    - {label: "<$10", min: 0.0, max: 10.0}
+    - {label: "$10-$20", min: 10.0, max: 20.0}
+    - {label: "$20-$35", min: 20.0, max: 35.0}
+    - {label: "$35-$60", min: 35.0, max: 60.0}
+    - {label: "$60-$100", min: 60.0, max: 100.0}
+    - {label: ">$100", min: 100.0, max: 999999999.0}
+
+screening:
+  stage1_weights:
+    demand_scale: 0.35
+    buyer_reach: 0.25
+    historical_trend: 0.20
+    demand_stability: 0.20
+  perturbation_pct: 0.20
+  excluded_risk_keywords:
+    - "baby"
+    - "infant"
+    - "toddler"
+    - "child"
+    - "kid"
+    - "supplement"
+    - "vitamin"
+    - "medicine"
+    - "medical"
+    - "battery"
+    - "lithium"
+    - "electric"
+    - "cordless"
+    - "usb"
+    - "rechargeable"
+    - "food"
+    - "snack"
+    - "treat"
+    - "edible"
+
+economics:
+  # Verified reference benchmarks as of 2026-12-01; SKU-level quotes & HTS bindings remain scenario assumptions
+  fx_cny_per_usd:
+    optimistic: 6.90
+    base: 6.66
+    pessimistic: 6.45
+    source: "FRED DEXCHUS / Fed H.10 2026-11 reference (~6.66 CNY/USD; 2026 range 6.65-6.78)"
+    evidence_tag: "observed_snapshot"
+  fx_conversion_fee_rate: 0.008
+  referral_fee_rate_home: 0.15
+  referral_fee_min_usd: 0.30
+  fba_fuel_surcharge_rate: 0.035
+  pro_seller_monthly_fee_usd: 39.99
+  monthly_fixed_ops_usd: 220.00
+  trial_capital_budget_usd: 12000.00
+  min_contribution_margin_gate: 0.18
+  payout_lag_days: 14
+  sea_freight_lead_days: 35
+  production_lead_days: 20
+  safety_stock_days: 21
+  candidates:
+    - id: "C1"
+      slug: "foldable_storage_bag"
+      name_zh: "可折叠衣物棉被收纳袋（6件大容量套装）"
+      name_en: "Foldable Clothes & Bedding Storage Bags (6-Pack)"
+      size_tier: "Large Standard (1.5-2 lb, Foldable)"
+      hts_reference: "6307.90 / 4202.92 (待清关归类核验)"
+      target_price_usd: 27.99
+      unit_cogs_cny: 24.0
+      packaging_qc_cny: 4.0
+      freight_usd: 1.95
+      tariff_rate: 0.25
+      fba_base_fee_usd: 5.15
+      storage_inbound_usd: 0.42
+      tacos_rate: 0.14
+      return_rate: 0.055
+      resellable_share: 0.65
+      return_processing_usd: 2.10
+      moq_units: 400
+      monthly_units_base: 260
+      monthly_units_opt: 380
+      monthly_units_pess: 150
+    - id: "C2"
+      slug: "over_door_wall_hooks"
+      name_zh: "免打孔不锈钢门后/壁挂收纳挂钩（2件套装）"
+      name_en: "Heavy-Duty Over-the-Door & Wall Hooks (2-Pack)"
+      size_tier: "Small/Large Standard (<1 lb)"
+      hts_reference: "8302.50 (待清关归类核验)"
+      target_price_usd: 21.99
+      unit_cogs_cny: 16.0
+      packaging_qc_cny: 3.0
+      freight_usd: 1.35
+      tariff_rate: 0.25
+      fba_base_fee_usd: 3.85
+      storage_inbound_usd: 0.28
+      tacos_rate: 0.14
+      return_rate: 0.045
+      resellable_share: 0.72
+      return_processing_usd: 1.85
+      moq_units: 500
+      monthly_units_base: 320
+      monthly_units_opt: 460
+      monthly_units_pess: 180
+    - id: "C3"
+      slug: "drawer_stackable_bins"
+      name_zh: "模块化抽屉分隔/可叠放收纳盒（6件嵌套装）"
+      name_en: "Modular Drawer Organizers & Stackable Bins (6-Pc Nested)"
+      size_tier: "Large Standard (1.5-2 lb, Nested)"
+      hts_reference: "3924.90 (待清关归类核验)"
+      target_price_usd: 29.99
+      unit_cogs_cny: 27.0
+      packaging_qc_cny: 4.5
+      freight_usd: 2.45
+      tariff_rate: 0.25
+      fba_base_fee_usd: 5.45
+      storage_inbound_usd: 0.50
+      tacos_rate: 0.14
+      return_rate: 0.06
+      resellable_share: 0.60
+      return_processing_usd: 2.30
+      moq_units: 400
+      monthly_units_base: 280
+      monthly_units_opt: 400
+      monthly_units_pess: 160
+    - id: "C4"
+      slug: "closet_hangers_organizers"
+      name_zh: "防滑植绒省空间衣柜衣架（30件套装）"
+      name_en: "Space-Saving Velvet Closet Hangers (30-Pack)"
+      size_tier: "Large Standard (2.5-3 lb, Bulky)"
+      hts_reference: "3924.90 / 7323.99 (待清关归类核验)"
+      target_price_usd: 27.49
+      unit_cogs_cny: 29.0
+      packaging_qc_cny: 4.5
+      freight_usd: 3.25
+      tariff_rate: 0.25
+      fba_base_fee_usd: 6.15
+      storage_inbound_usd: 0.65
+      tacos_rate: 0.15
+      return_rate: 0.065
+      resellable_share: 0.60
+      return_processing_usd: 2.40
+      moq_units: 400
+      monthly_units_base: 220
+      monthly_units_opt: 320
+      monthly_units_pess: 120
+    - id: "C5"
+      slug: "kitchen_pantry_containers"
+      name_zh: "厨房食品级干货密封收纳罐（6件套装·非电）"
+      name_en: "Kitchen Pantry Airtight Containers (6-Pc Set)"
+      size_tier: "Large Standard (2.75-3.5 lb, Bulky)"
+      hts_reference: "3924.10 (食品接触 FDA 21 CFR 核验项)"
+      target_price_usd: 29.99
+      unit_cogs_cny: 36.0
+      packaging_qc_cny: 6.0
+      freight_usd: 3.80
+      tariff_rate: 0.25
+      fba_base_fee_usd: 6.55
+      storage_inbound_usd: 0.78
+      tacos_rate: 0.15
+      return_rate: 0.085
+      resellable_share: 0.45
+      return_processing_usd: 2.80
+      moq_units: 350
+      monthly_units_base: 190
+      monthly_units_opt: 280
+      monthly_units_pess: 100

@@ -1,0 +1,16 @@
+{
+  "raw_purchase_rows": 1850717.0,
+  "raw_survey_rows": 5027.0,
+  "valid_lines": 1810793.0,
+  "valid_units": 1971309.0,
+  "valid_spend_usd": 43125629.76,
+  "active_buyers": 5026.0,
+  "active_purchase_days": 806643.0,
+  "physical_lines": 1769451.0,
+  "physical_spend_usd": 41759576.94,
+  "exact_dup_copy_lines": 11362.0,
+  "high_value_outlier_lines": 40.0,
+  "balanced_panel_buyers": 3962.0,
+  "distinct_asins": 922099.0,
+  "asin_category_conflicts": 16826.0
+}

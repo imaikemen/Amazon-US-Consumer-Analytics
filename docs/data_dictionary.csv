@@ -1,0 +1,15 @@
+﻿source_file,raw_name,standard_name,data_type,table_grain,raw_null_pct,valid_domain,business_definition,sensitivity
+amazon-purchases.csv,Order Date,order_date,DATE,fact_purchase_line,0.0,2018-01-01..2022-12-31 (in-window),购买发生日期（注意：非唯一订单编号）,Low
+amazon-purchases.csv,Purchase Price Per Unit,unit_price_usd,DOUBLE,fact_purchase_line,0.0,>0 USD,商品购买单价（名义美元；未确认含税/运费/折扣）,Low
+amazon-purchases.csv,Quantity,quantity,DOUBLE,fact_purchase_line,0.0,>0,单条购买记录的购买件数,Low
+amazon-purchases.csv,Shipping Address State,state_code,VARCHAR,fact_purchase_line / dim_state,4.7448,US 2-letter / UNKNOWN,收货地址所属州缩写，缺失保留 UNKNOWN,Low
+amazon-purchases.csv,Title,title,VARCHAR,fact_purchase_line / dim_product,4.8489,Non-empty text / empty,商品标题原文，用于物理商品过滤与赛道细分识别,Low
+amazon-purchases.csv,ASIN/ISBN (Product Code),asin_isbn / product_key,VARCHAR,dim_product,0.0526,10-char ASIN/ISBN or NO_ASIN,亚马逊商品/图书编码；缺失行标记 NO_ASIN 不强配,Low
+amazon-purchases.csv,Category,clean_category,VARCHAR,fact_purchase_line,4.8337,Uppercase category / UNKNOWN,亚马逊原始类目标签；缺失保留 UNKNOWN,Low
+amazon-purchases.csv,Survey ResponseID,consumer_key,VARCHAR,dim_consumer,0.0,C_<sha256_12>,参与者匿名标识；DWD 层单向哈希脱敏，不对外暴露原 ID,High (Anonymized)
+survey.csv,Q-demos-age,age_group,VARCHAR,dim_consumer,0.0,6 coarse bins + Unknown,粗粒度年龄区间（仅用于 n>=30 聚合分析）,Medium (Coarse)
+survey.csv,Q-demos-income,income_group / income_tier,VARCHAR,dim_consumer,0.0,Income brackets + Unknown,粗粒度家庭年收入区间及低/中/高三档映射,Medium (Coarse)
+survey.csv,Q-demos-education,education_group,VARCHAR,dim_consumer,0.0,Education tiers + Unknown,最高学历区间,Medium (Coarse)
+survey.csv,Q-amazon-use-hh-size,household_size,VARCHAR,dim_consumer,0.0,1..4+ / Unknown,家庭人口规模,Medium (Coarse)
+survey.csv,Q-amazon-use-howmany,account_users,VARCHAR,dim_consumer,0.0,1..4+ / Unknown,共用该 Amazon 账号人数（解释高频买家异质性）,Medium (Coarse)
+derived,unit_price_usd * quantity,line_amount_usd,DOUBLE,fact_purchase_line,0.0,>0 USD,样本商品支出（名义美元），按单价×数量四舍五入至分,Low
