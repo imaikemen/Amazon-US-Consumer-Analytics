@@ -104,8 +104,8 @@ def generate_pdf_report(cfg: dict[str, Any]) -> tuple[Path, Path, dict[str, Any]
     pess_sc = scen[scen["scenario"] == "Pessimistic"].set_index("candidate_id")
     opt_sc = scen[scen["scenario"] == "Optimistic"].set_index("candidate_id")
 
-    # Load base64 charts
-    imgs = {f"fig{i:02d}": _img_b64(next(charts_dir.glob(f"fig{i:02d}_*.png"))) for i in range(1, 13)}
+    # Load base64 charts (13 McKinsey-style Exhibits)
+    imgs = {f"fig{i:02d}": _img_b64(next(charts_dir.glob(f"fig{i:02d}_*.png"))) for i in range(1, 14)}
 
     ann_2022 = ann[ann["year"] == 2022].iloc[0]
     ann_2021 = ann[ann["year"] == 2021].iloc[0]
@@ -290,104 +290,103 @@ def generate_pdf_report(cfg: dict[str, Any]) -> tuple[Path, Path, dict[str, Any]
     overflow: hidden;
   }}
   .page:last-child {{ page-break-after: auto; }}
-  /* Cover Page */
+  /* McKinsey Editorial Cover Page */
   .cover {{
-    background: linear-gradient(155deg, #0F2342 0%, #1B365D 62%, #244775 100%);
+    background: #051c2c;
     color: #fff;
-    padding: 24mm 18mm 18mm 18mm;
+    padding: 22mm 18mm 16mm 22mm;
     justify-content: space-between;
-    border-radius: 2px;
+    border-left: 7mm solid #153ded;
   }}
   .cover-tag {{
     display: inline-block;
-    background: rgba(231, 111, 81, 0.92);
+    background: #153ded;
     color: #fff;
-    padding: 4px 14px;
-    font-size: 9pt;
+    padding: 4px 13px;
+    font-size: 8.5pt;
     font-weight: 700;
-    letter-spacing: 1px;
-    border-radius: 3px;
+    letter-spacing: 1.2px;
     margin-bottom: 14px;
   }}
-  .cover h1 {{ font-size: 25pt; line-height: 1.28; font-weight: 700; margin-bottom: 10px; }}
-  .cover h2 {{ font-size: 12.5pt; font-weight: 400; color: #CBD5E1; margin-bottom: 24px; letter-spacing: 0.4px; }}
-  .cover-line {{ width: 72px; height: 4px; background: #E76F51; margin-bottom: 22px; }}
+  .cover h1 {{ font-size: 25pt; line-height: 1.26; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.3px; }}
+  .cover h2 {{ font-size: 12pt; font-weight: 400; color: #3abcf0; margin-bottom: 22px; letter-spacing: 0.3px; }}
+  .cover-line {{ width: 64px; height: 3.5px; background: #00a8ed; margin-bottom: 20px; }}
   .cover-grid {{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.18);
-    border-radius: 6px;
-    padding: 16px;
+    background: rgba(255,255,255,0.05);
+    border-top: 2px solid #00a8ed;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+    padding: 15px 16px;
     margin: 16px 0;
   }}
-  .cover-kpi .k-lbl {{ font-size: 8pt; color: #CBD5E1; }}
-  .cover-kpi .k-val {{ font-size: 14.5pt; font-weight: 700; color: #F8FAFC; margin-top: 2px; }}
+  .cover-kpi .k-lbl {{ font-size: 8pt; color: #94a3b8; }}
+  .cover-kpi .k-val {{ font-size: 14.5pt; font-weight: 700; color: #ffffff; margin-top: 2px; }}
   .cover-meta {{
-    border-top: 1px solid rgba(255,255,255,0.22);
-    padding-top: 14px;
-    font-size: 9pt;
-    color: #E2E8F0;
+    border-top: 1px solid rgba(255,255,255,0.20);
+    padding-top: 13px;
+    font-size: 8.8pt;
+    color: #e2e8f0;
     line-height: 1.75;
   }}
   .cover-disclaimer {{
     margin-top: 10px;
-    font-size: 7.8pt;
-    color: #94A3B8;
-    background: rgba(15, 23, 42, 0.45);
+    font-size: 7.7pt;
+    color: #cbd5e1;
+    background: rgba(0, 0, 0, 0.28);
     padding: 9px 12px;
-    border-left: 3px solid #E9C46A;
+    border-left: 3px solid #ee884c;
   }}
-  /* Running Header & Footer */
+  /* McKinsey Running Header & Footer */
   .pg-hdr {{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1.5px solid #1B365D;
-    padding-bottom: 5px;
+    border-bottom: 1.5px solid #051c2c;
+    padding-bottom: 4px;
     margin-bottom: 9px;
-    font-size: 7.8pt;
-    color: #64748B;
+    font-size: 7.7pt;
+    color: #64748b;
   }}
   .pg-hdr .sec-pill {{
-    background: #1B365D;
+    background: #051c2c;
     color: #fff;
-    padding: 2px 8px;
-    border-radius: 2px;
+    padding: 2px 9px;
     font-weight: 700;
-    font-size: 7.6pt;
+    font-size: 7.5pt;
+    letter-spacing: 0.4px;
   }}
   .pg-title {{
     font-size: 13.5pt;
     font-weight: 700;
-    color: #1B365D;
-    margin-bottom: 8px;
+    color: #051c2c;
+    margin-bottom: 7px;
     line-height: 1.3;
   }}
   .pg-lead {{
-    background: #F1F5F9;
-    border-left: 3.5px solid #E76F51;
+    background: #f8fafc;
+    border-left: 3.5px solid #153ded;
     padding: 7px 11px;
-    font-size: 8.8pt;
-    color: #0F172A;
-    margin-bottom: 10px;
+    font-size: 8.7pt;
+    color: #051c2c;
+    margin-bottom: 9px;
   }}
   .pg-ftr {{
     margin-top: auto;
-    border-top: 0.8px solid #CBD5E1;
+    border-top: 0.8px solid #cbd5e1;
     padding-top: 4px;
     display: flex;
     justify-content: space-between;
-    font-size: 7.4pt;
-    color: #64748B;
+    font-size: 7.3pt;
+    color: #64748b;
   }}
   /* Content blocks */
   h3 {{
-    font-size: 10pt;
-    color: #1B365D;
-    margin: 8px 0 4px 0;
-    border-left: 3px solid #2A9D8F;
+    font-size: 9.8pt;
+    color: #051c2c;
+    margin: 7px 0 4px 0;
+    border-left: 3px solid #00a8ed;
     padding-left: 6px;
   }}
   p {{ margin-bottom: 5px; text-align: justify; }}
@@ -400,51 +399,50 @@ def generate_pdf_report(cfg: dict[str, Any]) -> tuple[Path, Path, dict[str, Any]
     margin-bottom: 10px;
   }}
   .kpi-box {{
-    border: 1px solid #E2E8F0;
-    border-top: 3px solid #1B365D;
-    border-radius: 4px;
+    border: none;
+    border-top: 3px solid #051c2c;
+    border-bottom: 1px solid #e2e8f0;
     padding: 7px 9px;
-    background: #F8FAFC;
+    background: #f8fafc;
   }}
-  .kpi-box.accent {{ border-top-color: #E76F51; }}
-  .kpi-box.teal {{ border-top-color: #2A9D8F; }}
-  .kpi-box .kl {{ font-size: 7.4pt; color: #64748B; }}
-  .kpi-box .kv {{ font-size: 12.5pt; font-weight: 700; color: #1B365D; margin: 2px 0; }}
+  .kpi-box.accent {{ border-top-color: #ee884c; }}
+  .kpi-box.teal {{ border-top-color: #153ded; }}
+  .kpi-box .kl {{ font-size: 7.4pt; color: #64748b; }}
+  .kpi-box .kv {{ font-size: 12.8pt; font-weight: 700; color: #051c2c; margin: 2px 0; }}
   .kpi-box .ks {{ font-size: 7pt; color: #475569; }}
   .cols-2 {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 7px; }}
   .box {{
-    border: 1px solid #E2E8F0;
-    border-radius: 4px;
-    padding: 8px 10px;
-    background: #F8FAFC;
+    border-top: 1.5px solid #051c2c;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 7px 9px;
+    background: #f8fafc;
     min-width: 0;
   }}
-  .box.warn {{ background: #FFFBEB; border-color: #FDE68A; }}
+  .box.warn {{ background: #fff7ed; border-top-color: #ee884c; border-bottom-color: #fed7aa; }}
   .fig-wrap {{
     text-align: center;
-    margin: 5px 0 7px 0;
-    border: 1px solid #E2E8F0;
-    border-radius: 4px;
-    padding: 4px;
+    margin: 4px 0 6px 0;
+    padding: 2px;
     background: #fff;
   }}
-  .fig-wrap img {{ width: 100%; max-height: 112mm; object-fit: contain; display: block; margin: 0 auto; }}
-  .fig-wrap.tall img {{ max-height: 128mm; }}
-  .fig-wrap.compact img {{ max-height: 82mm; }}
-  table {{ width: 100%; border-collapse: collapse; font-size: 7.6pt; margin: 5px 0 7px 0; }}
-  th, td {{ border: 1px solid #E2E8F0; padding: 4px 5px; text-align: left; }}
-  th {{ background: #1B365D; color: #fff; font-weight: 700; }}
-  tr:nth-child(even) td {{ background: #F8FAFC; }}
+  .fig-wrap img {{ width: 100%; max-height: 118mm; object-fit: contain; display: block; margin: 0 auto; }}
+  .fig-wrap.tall img {{ max-height: 134mm; }}
+  .fig-wrap.compact img {{ max-height: 86mm; }}
+  /* McKinsey Borderless Horizontal-Rule Consulting Tables */
+  table {{ width: 100%; border-collapse: collapse; font-size: 7.5pt; margin: 5px 0 7px 0; border-top: 1.8px solid #051c2c; border-bottom: 1.5px solid #051c2c; }}
+  th, td {{ border: none; border-bottom: 0.6px solid #e2e8f0; padding: 4.5px 5.5px; text-align: left; }}
+  th {{ background: #f1f5f9; color: #051c2c; font-weight: 700; border-bottom: 1.2px solid #051c2c; }}
+  tr:nth-child(even) td {{ background: #f8fafc; }}
   .num {{ text-align: right; font-variant-numeric: tabular-nums; }}
-  .tag-pass {{ background: #DCFCE7; color: #15803D; padding: 1px 5px; border-radius: 3px; font-weight: 700; font-size: 7pt; white-space: nowrap; display: inline-block; }}
-  .tag-fail {{ background: #FEE2E2; color: #B91C1C; padding: 1px 5px; border-radius: 3px; font-weight: 700; font-size: 7pt; white-space: nowrap; display: inline-block; }}
-  .tag-hist {{ background: #DBEAFE; color: #1E40AF; padding: 1px 5px; border-radius: 3px; font-weight: 700; font-size: 7pt; white-space: nowrap; display: inline-block; }}
-  .tag-assm {{ background: #FEF3C7; color: #B45309; padding: 1px 5px; border-radius: 3px; font-weight: 700; font-size: 7pt; white-space: nowrap; display: inline-block; }}
+  .tag-pass {{ background: #dbeafe; color: #153ded; padding: 1px 6px; border-radius: 2px; font-weight: 700; font-size: 7pt; white-space: nowrap; display: inline-block; }}
+  .tag-fail {{ background: #ffedd5; color: #c2410c; padding: 1px 6px; border-radius: 2px; font-weight: 700; font-size: 7pt; white-space: nowrap; display: inline-block; }}
+  .tag-hist {{ background: #e0f2fe; color: #0369a1; padding: 1px 6px; border-radius: 2px; font-weight: 700; font-size: 7pt; white-space: nowrap; display: inline-block; }}
+  .tag-assm {{ background: #f1f5f9; color: #334155; padding: 1px 6px; border-radius: 2px; font-weight: 700; font-size: 7pt; white-space: nowrap; display: inline-block; }}
   pre {{
-    background: #0F172A;
-    color: #E2E8F0;
+    background: #051c2c;
+    color: #e2e8f0;
     padding: 7px 9px;
-    border-radius: 4px;
+    border-left: 3px solid #00a8ed;
     font-family: Consolas, "Courier New", monospace;
     font-size: 6.9pt;
     line-height: 1.38;
@@ -453,15 +451,15 @@ def generate_pdf_report(cfg: dict[str, Any]) -> tuple[Path, Path, dict[str, Any]
     overflow: hidden;
     margin: 4px 0 6px 0;
   }}
-  a {{ color: #1D4ED8; text-decoration: none; }}
+  a {{ color: #153ded; text-decoration: none; }}
   .toc-row {{
     display: flex;
     justify-content: space-between;
-    border-bottom: 1px dotted #CBD5E1;
+    border-bottom: 0.8px dotted #cbd5e1;
     padding: 4.5px 2px;
     font-size: 9pt;
   }}
-  .toc-sec {{ font-weight: 700; color: #1B365D; }}
+  .toc-sec {{ font-weight: 700; color: #051c2c; }}
 </style>
 </head>
 <body>
@@ -480,7 +478,7 @@ def generate_pdf_report(cfg: dict[str, Any]) -> tuple[Path, Path, dict[str, Any]
       <div class="cover-kpi"><div class="k-lbl">有效购买记录 (2018–2022)</div><div class="k-val">1,810,793 行</div></div>
       <div class="cover-kpi"><div class="k-lbl">样本商品总支出 (名义美元)</div><div class="k-val">$43,125,630</div></div>
       <div class="cover-kpi"><div class="k-lbl">核心选定细分赛道</div><div class="k-val">家居收纳 (3,433 买家)</div></div>
-      <div class="cover-kpi"><div class="k-lbl">工程与财务自动化验收</div><div class="k-val">SQL/Pandas/Excel 零误差</div></div>
+      <div class="cover-kpi"><div class="k-lbl">工程与财务自动化验收</div><div class="k-val">SQL / Excel 零误差</div></div>
     </div>
   </div>
   <div>
@@ -806,87 +804,69 @@ def generate_pdf_report(cfg: dict[str, Any]) -> tuple[Path, Path, dict[str, Any]
   <div class="pg-ftr"><span>图表：fig05｜底表：evidence/mart_rfm_summary.csv, kmeans_eval.csv, mart_rfm_window_sensitivity.csv</span><span>第 10 页 / 共 22 页</span></div>
 </section>
 
-<!-- ==================== PAGE 11: COHORT RETENTION ==================== -->
+<!-- ==================== PAGE 11: DUAL HEATMAPS (AGE x INCOME + COHORT) ==================== -->
 <section class="page" id="sec-cohort">
-  <div class="pg-hdr"><span class="sec-pill">08 队列留存观察</span><span>亚马逊美国站消费需求分析与跨境电商选品决策</span></div>
-  <div class="pg-title">样本买家跨月再次出现率稳居 65%–85%，高频复购土壤支撑长尾品类冷启动</div>
+  <div class="pg-hdr"><span class="sec-pill">08 交叉热力矩阵与队列留存</span><span>亚马逊美国站消费需求分析与跨境电商选品决策</span></div>
+  <div class="pg-title">35–64 岁高收入家庭消费居峰，首批队列 M+12 留存率稳居 79%</div>
   <div class="pg-lead">
-    <strong>右删失严谨处理</strong>：以买家在样本中“首次观察到购买的月份”划分 Cohort（显式声明 ≠ 亚马逊首次注册/首购日期），追踪 M+0 至 M+12 后续月份的再次出现比例；凡超出 <code>2022-12</code> 截点的单元格显式置空（灰色 NA），杜绝右删失导致的伪断崖下跌。
+    <strong>双热力图交叉透视</strong>：左图按年龄 × 家庭收入构建 5 年人均累计支出热力矩阵（严格 <code>n ≥ 30</code>，剔除敏感属性）；右图按“首次观察月份”追踪 M+0 至 M+12 样本内月度再次出现率，并对超出 <code>2022-12</code> 截点的右删失格显式置空（NA）。
   </div>
-  <div class="fig-wrap tall"><img src="{imgs['fig06']}" alt="Fig 6 Cohort Retention Heatmap"></div>
+  <div class="fig-wrap tall"><img src="{imgs['fig07']}" alt="Exhibit 7 Dual Heatmaps"></div>
   <div class="cols-2">
     <div class="box">
-      <h3 style="margin-top:0;">核心队列观察发现</h3>
+      <h3 style="margin-top:0;">热力矩阵核心发现</h3>
       <ul>
-        <li><strong>极强高频基座</strong>：2018-01 首批大队列（<strong>n=2,632</strong>）在 M+1 保持 <strong>76%</strong> 月度活跃出现率，M+11 达 84%、M+12 仍高达 <strong>79%</strong>（叠加年底旺季效应），说明样本主体为成熟的亚马逊高频家庭用户。</li>
-        <li><strong>后续批次特征</strong>：2018-02（n=451）及之后首次观察到的队列，M+1 再次出现率普遍在 34%–61% 区间，且在 M+6 至 M+12 呈平稳或缓慢爬坡，印证美国消费者使用亚马逊习惯随年份加深。</li>
+        <li><strong>黄金消费核心带</strong>：35–44 岁高收入（<strong>$15,187</strong>, n=374）与 45–54 岁高收入（<strong>$15,287</strong>, n=229）5 年人均支出超过低收入青年组 3 倍，是中高端家居收纳套装的天然客群。</li>
+        <li><strong>高频留存基座</strong>：2018-01 首批大队列（<strong>n=2,632</strong>）在 M+1 保持 <strong>76%</strong>、M+12 保持 <strong>79%</strong> 活跃出现率，印证美国成熟 Prime 用户的稳定复购习惯。</li>
       </ul>
     </div>
     <div class="box warn">
       <h3 style="margin-top:0;">口径界定与选品意义</h3>
       <ul>
-        <li><strong>指标正名</strong>：因无唯一订单号，本指标严格定义为“队列内后续月份至少出现 1 个购买日的买家占比”，而非商家级“真实订单复购率”。</li>
-        <li><strong>选品应用</strong>：平台级高复购流量池意味着中小卖家无需依赖极低客单价消耗品换复购，而应聚焦 <strong>单次交易贡献利润 ≥ $5 的中客单实用套装</strong>，并利用家庭多房间扩展需求（卧室→衣柜→玄关→厨房）获取自然复购。</li>
+        <li><strong>指标正名</strong>：Cohort 留存严格定义为“首次观察月份后第 k 月至少出现 1 个购买日的买家占比”，不等同于注册首购或商家级真实订单复购率。</li>
+        <li><strong>选品应用</strong>：高粘性平台流量池支持中小卖家聚焦 <strong>单件贡献 ≥ $5 的多件实用套装</strong>，并借家庭多空间整理场景实现跨房间自然复购。</li>
       </ul>
     </div>
   </div>
-  <div class="pg-ftr"><span>图表：fig06｜底表：evidence/mart_cohort_retention.csv (仅展示首批 n≥30 队列)</span><span>第 11 页 / 共 22 页</span></div>
+  <div class="pg-ftr"><span>图表：Exhibit 7 (fig07)｜底表：evidence/heatmap_age_income.csv &amp; mart_cohort_retention.csv</span><span>第 11 页 / 共 22 页</span></div>
 </section>
 
-<!-- ==================== PAGE 12: DEMOGRAPHICS & PRICE BANDS ==================== -->
+<!-- ==================== PAGE 12: HISTOGRAMS & PRICE DISTRIBUTION ==================== -->
 <section class="page" id="sec-demo">
-  <div class="pg-hdr"><span class="sec-pill">09 客群画像与价格带</span><span>亚马逊美国站消费需求分析与跨境电商选品决策</span></div>
-  <div class="pg-title">高收入家庭人均消费显著领先，$10–$35 价格带承载最高频日常购买需求</div>
+  <div class="pg-hdr"><span class="sec-pill">09 消费分布直方图与定价锚点</span><span>亚马逊美国站消费需求分析与跨境电商选品决策</span></div>
+  <div class="pg-title">买家年度支出呈右偏长尾分布，家居收纳 72.5% 记录落在 $10–$50 核心带</div>
   <div class="pg-lead">
-    <strong>隐私合规前提</strong>：仅使用业务相关的粗粒度家庭年收入、年龄区间与家庭人口规模（严格满足 <code>n ≥ 30</code>），彻底排除种族、医疗、政治等敏感变量；严禁用于个体歧视性定价，仅指导产品定位与套装价格带设计。
+    <strong>分布诊断价值</strong>：均值容易被高频家庭共用账号拉高，必须借助<strong>直方图 + 平滑密度轮廓 + 分位基准线</strong>同步审视买家年度支出分布与家居收纳真实成交价格带，为多件套装定价提供硬核分位数锚点。
   </div>
-  <div class="fig-wrap"><img src="{imgs['fig07']}" alt="Fig 7 Demographics & Price Bands"></div>
+  <div class="fig-wrap"><img src="{imgs['fig06']}" alt="Exhibit 6 Distribution Histograms"></div>
   <div class="cols-2">
     <div class="box">
-      <h3 style="margin-top:0;">收入分层消费梯度（均值为右偏，须同步看中位数）</h3>
+      <h3 style="margin-top:0;">买家支出右偏分布特征（2022 活跃买家 n=4,868）</h3>
       <ul>
-        <li><strong>高收入家庭 ($100k+)</strong>：5 年人均累计支出均值与中位数均显著高于低收入组（&lt;$50k），呈现明显的购买频次与客单价双重溢价，是品质型家居收纳套装（$25–$35）的核心目标客群。</li>
-        <li><strong>右偏特征提示</strong>：各收入档均值均明显高于中位数，反映存在高频家庭共用账号（如 3–4 人家庭共用同一 Prime 账号），因此在第 12 章实证回归中专门引入了活跃度控制变量。</li>
+        <li>2022 年活跃买家年度支出中位数为 <strong>$1,344</strong>、均值 <strong>$2,204</strong>（高出中位数 64%）、P90 高达 <strong>$5,190</strong>，典型右偏长尾格局说明“抓住中高消费家庭客群”远比泛流量冲量更具商业价值。</li>
+        <li>因此在第 12 章统计推断中，我们对偏态支出取 <code>log1p</code> 变换并采用非参数检验，防止极端右尾扭曲推断。</li>
       </ul>
     </div>
     <div class="box">
-      <h3 style="margin-top:0;">价格带结构与 FBA 2026 费率甜蜜区</h3>
+      <h3 style="margin-top:0;">家居收纳单价直方图与 2026 FBA 费率甜蜜区</h3>
       <ul>
-        <li><strong>$10–$35 为高频主战场</strong>：全站购买记录高度集中在 &lt;$10 与 $10–$35 区间，其中 $10–$35 既避开了 &lt;$10 超低价白牌的极致内卷，又无需消费者经历 &gt;$60 的长决策周期。</li>
-        <li><strong>对接 2026 FBA 规则</strong>：Amazon 2026 年标准件履约费按 &lt;$10 / $10–$50 / &gt;$50 分档，$20–$35 多件套装精准落入标准费率带中上沿，能有效摊薄固定单件履约成本。</li>
+        <li>家居收纳赛道 <strong>72.54%</strong> 的真实购买记录集中在 <strong>$10–$50</strong> 区间（P25=$11、中位=$18、P75=$26），精准契合 Amazon 2026 标准件 FBA $10–$50 核心价格带。</li>
+        <li><strong>定价战略</strong>：避开 &lt;$15 单件红海（FBA 费率吞噬超 35%），直接以多件嵌套/折叠套装切入 <strong>P75 及以上（$21.99–$29.99）</strong>释放毛利空间。</li>
       </ul>
     </div>
   </div>
-  <div class="pg-ftr"><span>图表：fig07｜底表：evidence/mart_demographic_summary.csv &amp; mart_price_band_summary.csv</span><span>第 12 页 / 共 22 页</span></div>
+  <div class="pg-ftr"><span>图表：Exhibit 6 (fig06)｜底表：evidence/hist_buyer_spend_2022.csv &amp; hist_storage_price.csv</span><span>第 12 页 / 共 22 页</span></div>
 </section>
 
-<!-- ==================== PAGE 13: CATEGORY PARETO & 3-TRACK SELECTION ==================== -->
+<!-- ==================== PAGE 13: CATEGORY BUMP CHART & 3-TRACK DIFFERENCE ARROWS ==================== -->
 <section class="page" id="sec-track">
-  <div class="pg-hdr"><span class="sec-pill">10 品类结构与赛道筛选</span><span>亚马逊美国站消费需求分析与跨境电商选品决策</span></div>
-  <div class="pg-title">赛道优选：家居收纳以 68.3% 买家渗透率与 +150% 增速全面胜出三赛道初筛</div>
-  <div class="pg-lead">
-    <strong>方法论</strong>：先做全站已知品类 Pareto 集中度诊断，随后对预设三大低合规风险物理赛道（家居收纳、非电宠物用品、非电办公收纳）统一剔除 19 项儿童/食品/医疗/带电风险词后进行定量横向对比。
-  </div>
-  <div class="fig-wrap"><img src="{imgs['fig08']}" alt="Fig 8 Category Pareto & Track Selection"></div>
-  <h3>三大低合规风险备选赛道定量对比表（2018–2022 历史样本实体商品）</h3>
+  <div class="pg-hdr"><span class="sec-pill">10 品类位次演变与三赛道筛选</span><span>亚马逊美国站消费需求分析与跨境电商选品决策</span></div>
+  <div class="pg-title">赛道优选：家居收纳以 +150% 增速与 68.3% 渗透率全面胜出三赛道初筛</div>
+  <div class="fig-wrap compact"><img src="{imgs['fig08']}" alt="Exhibit 8 Category Bump Chart"></div>
+  <div class="fig-wrap compact"><img src="{imgs['fig09']}" alt="Exhibit 9 Difference-Arrow Tracks"></div>
+  <h3>三大低合规风险备选赛道定量对比表（排除儿童/食品/医疗/带电高风险词）</h3>
   {track_tbl}
-  <div class="cols-2">
-    <div class="box" style="background:#F0FDF4; border-color:#BBF7D0;">
-      <h3 style="margin-top:0; border-left-color:#15803D;">锁定“家居收纳”为主赛道的四大实证理由</h3>
-      <ul>
-        <li><strong>规模与渗透率双第一</strong>：支出 $563,770（领先宠物 +26%、办公 54 倍），覆盖 3,433 名买家（渗透率 68.3%），需求普适性强。</li>
-        <li><strong>价格带与成长性最优</strong>：加权 ASP $22.54、72.54% 记录落入 $10–$50 核心价格带，且 2019→2022 增幅高达 <strong>+150.03%</strong>。</li>
-      </ul>
-    </div>
-    <div class="box">
-      <h3 style="margin-top:0;">为何不优先非电宠物与非电办公收纳？</h3>
-      <ul>
-        <li><strong>非电宠物用品</strong>：虽买家覆盖尚可（54.3%），但中位单价仅 $12.99，低价带（&lt;$10）占比超 40%，在 2026 FBA 费率下极易被履约费吞噬毛利。</li>
-        <li><strong>非电办公收纳</strong>：有效样本仅 683 行、435 名买家、中位价 $10.99，需求盘子偏小且受居家办公退潮影响。</li>
-      </ul>
-    </div>
-  </div>
-  <div class="pg-ftr"><span>图表：fig08｜底表：evidence/mart_category_summary.csv &amp; mart_track_comparison.csv</span><span>第 13 页 / 共 22 页</span></div>
+  <div class="pg-ftr"><span>图表：Exhibit 8–9 (fig08, fig09)｜底表：evidence/category_annual_ranks.csv &amp; mart_track_comparison.csv</span><span>第 13 页 / 共 22 页</span></div>
 </section>
 
 <!-- ==================== PAGE 14: HOME STORAGE DEEP DIVE & MARKET GAP ==================== -->
@@ -926,7 +906,7 @@ def generate_pdf_report(cfg: dict[str, Any]) -> tuple[Path, Path, dict[str, Any]
   <div class="pg-lead">
     <strong>统计方法严谨性</strong>：针对单用户跨期重复观测的非独立性，构建 <strong>79,472 个买家-季度面板观测（4,950 个消费者聚类）</strong>，对偏态且含零支出（零占比 83.18%）的季度家居收纳支出取 <code>log1p(S)</code> 拟合用户聚类稳健标准误 OLS（最大 VIF=1.352，无共线性），并辅以 Kruskal-Wallis / Mann-Whitney U 及 <strong>Benjamini-Hochberg FDR</strong> 多重检验校正。
   </div>
-  <div class="fig-wrap"><img src="{imgs['fig09']}" alt="Fig 9 Statistical & ML Validation"></div>
+  <div class="fig-wrap"><img src="{imgs['fig11']}" alt="Exhibit 11 Statistical & ML Validation"></div>
   <h3>非参数分组检验核心结果（2022 活跃买家截面，全部经 BH-FDR 多重检验校正）</h3>
   {html_table(
       ["检验编号", "检验内容（2022 家居收纳）", "方法", "样本 n", "效应量", "95% Bootstrap CI", "FDR p值", "结论"],
@@ -996,7 +976,7 @@ def generate_pdf_report(cfg: dict[str, Any]) -> tuple[Path, Path, dict[str, Any]
   <div class="pg-lead">
     <strong>分阶段打分纪律</strong>：第一阶段仅依据历史真实需求（规模 35%、买家覆盖 25%、21–22 增速 20%、月度稳定性 20%）计算可追溯初筛分；因第二阶段实时竞品与评论尚未获授权，绝不静默重分配权重或用 0 冒充未知，待核验后方生成最终总分。
   </div>
-  <div class="fig-wrap"><img src="{imgs['fig10']}" alt="Fig 10 Screening & Weight Perturbation"></div>
+  <div class="fig-wrap"><img src="{imgs['fig10']}" alt="Exhibit 10 Bubble Quadrant & Scatter"></div>
   <div class="cols-2">
     <div class="box">
       <h3 style="margin-top:0;">10 组权重情景稳健性验证结果</h3>
@@ -1023,7 +1003,7 @@ def generate_pdf_report(cfg: dict[str, Any]) -> tuple[Path, Path, dict[str, Any]
   <div class="pg-lead">
     <strong>财务口径（assumption）</strong>：基准 FX=6.66 CNY/USD（FRED 2026-11）、关税 25%、佣金 15%（$0.30 保底，退货留 20% 管理费）、FBA 费含 3.5% 燃油附加、TACOS 单一口径防双算、固定月费 $259.99（专业月租 $39.99 + 运营 $220）。<em>全部公式已在原生 Excel 16.0 COM 实测对账，偏差 $0.00000。</em>
   </div>
-  <div class="fig-wrap"><img src="{imgs['fig11']}" alt="Fig 11 Unit Economics & 3 Scenarios"></div>
+  <div class="fig-wrap"><img src="{imgs['fig12']}" alt="Exhibit 12 Unit Economics & 100% Cost Structure"></div>
   <h3>5 个候选基准情景单件经济与硬门槛核查总表（美元/件；情景假设，非真实利润）</h3>
   {econ_tbl}
   <div class="box">
@@ -1039,7 +1019,7 @@ def generate_pdf_report(cfg: dict[str, Any]) -> tuple[Path, Path, dict[str, Any]
   <div class="pg-lead">
     <strong>现金流建模逻辑</strong>：模拟跨境首单完整资金占用链条——第 1 周支付 30% 供应商定金、第 4 周付清 70% 尾款及海运头程关税、第 8 周 FBA 上架开售、考虑亚马逊 14 天回款账期于第 10 周收到首笔回款、第 11 周支付第二批 50% MOQ 补货定金。
   </div>
-  <div class="fig-wrap"><img src="{imgs['fig12']}" alt="Fig 12 13-Week Cash Flow & Sensitivity"></div>
+  <div class="fig-wrap"><img src="{imgs['fig13']}" alt="Exhibit 13 13-Week Cash Flow & Dual Sensitivity Heatmaps"></div>
   <div class="cols-2">
     <div class="box">
       <h3 style="margin-top:0;">13 周营运资金峰值与组合预算测算</h3>
@@ -1049,14 +1029,14 @@ def generate_pdf_report(cfg: dict[str, Any]) -> tuple[Path, Path, dict[str, Any]
       </ul>
     </div>
     <div class="box">
-      <h3 style="margin-top:0;">C3 二维敏感性与盈亏临界红线</h3>
+      <h3 style="margin-top:0;">C3 双二维敏感性热力矩阵解读</h3>
       <ul>
-        <li><strong>售价弹性远高于采购价</strong>：在基准采购 ¥27 下，售价每降 $2（$29.99→$27.99）单件贡献骤降 ~$1.31；若价格跌破 $25.99 且采购涨至 ¥33，单件贡献收窄至不足 $1.40。</li>
-        <li><strong>汇率与广告安全垫</strong>：C3 基准最大广告容忍上限 <strong>Max TACOS = 31.2%</strong>（基准 14%，缓冲 17.2 pp）；人民币若升值至 6.20 且 TACOS 飙升至 22%，单件贡献仍保持正值（~$2.3），抗压结构健康。</li>
+        <li><strong>售价弹性远高于采购价</strong>：在基准采购 ¥27 下，售价每降 $2（$29.99→$27.99）单件贡献骤降 ~$1.31；即便价格下探至 $25.99 且采购涨至 ¥33，单件贡献仍守正（$1.5）。</li>
+        <li><strong>汇率 × TACOS 安全垫</strong>：右图橙框基准点（FX 6.66、TACOS 14%）单件贡献 $5.1；即便人民币极端升值至 6.20 且广告飙升至 22%，单件贡献仍有 <strong>$2.3</strong>（临界 Max TACOS=31.2%），抗压结构健康。</li>
       </ul>
     </div>
   </div>
-  <div class="pg-ftr"><span>图表：fig12｜底表：evidence/economics_cashflow_13w.csv &amp; economics_sensitivity.csv</span><span>第 19 页 / 共 22 页</span></div>
+  <div class="pg-ftr"><span>图表：Exhibit 13 (fig13)｜底表：evidence/economics_cashflow_13w.csv &amp; economics_sensitivity.csv</span><span>第 19 页 / 共 22 页</span></div>
 </section>
 
 <!-- ==================== PAGE 20: PILOT LAUNCH DESIGN & RISK GATES ==================== -->

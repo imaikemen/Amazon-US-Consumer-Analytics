@@ -576,6 +576,102 @@ erDiagram
 """
     (docs_dir / "schema.md").write_text(schema_md, encoding="utf-8")
 
+    # Export 6 additional privacy-safe visualization marts (histograms, cross-heatmap, bump ranks, pre/post seasonality, binned scatter)
+    hm_ai = con.execute(
+        """
+        WITH b AS (
+            SELECT f.consumer_key, c.age_group, c.income_tier, SUM(f.line_amount_usd) AS spend_5yr
+            FROM fact_purchase_line f JOIN dim_consumer c ON f.consumer_key = c.consumer_key
+            WHERE c.age_group <> 'Unknown' AND c.income_tier <> 'Unknown'
+            GROUP BY 1,2,3
+        )
+        SELECT age_group, income_tier, COUNT(*) AS buyers,
+               ROUND(AVG(spend_5yr), 2) AS mean_spend_5yr,
+               ROUND(MEDIAN(spend_5yr), 2) AS median_spend_5yr,
+               ROUND(SUM(spend_5yr), 2) AS total_spend_5yr
+        FROM b GROUP BY 1,2 HAVING COUNT(*) >= 30
+        ORDER BY age_group, income_tier
+        """
+    ).fetchdf()
+    cat_rk = con.execute(
+        """
+        WITH top10 AS (
+            SELECT clean_category FROM mart_category_summary
+            WHERE clean_category <> 'UNKNOWN' ORDER BY sample_spend_usd DESC LIMIT 10
+        ),
+        yr AS (
+            SELECT f.year, f.clean_category, ROUND(SUM(f.line_amount_usd), 2) AS spend_usd
+            FROM fact_purchase_line f JOIN top10 t ON f.clean_category = t.clean_category
+            GROUP BY 1,2
+        )
+        SELECT year, clean_category, spend_usd,
+               RANK() OVER (PARTITION BY year ORDER BY spend_usd DESC) AS annual_rank
+        FROM yr ORDER BY year, annual_rank
+        """
+    ).fetchdf()
+    sea_pp = con.execute(
+        """
+        WITH m AS (
+            SELECT year, month, sample_spend_usd,
+                   CASE WHEN year IN (2018, 2019) THEN 'Pre_COVID_18_19'
+                        WHEN year IN (2021, 2022) THEN 'Post_COVID_21_22' ELSE NULL END AS era
+            FROM mart_monthly_trend WHERE year IN (2018, 2019, 2021, 2022)
+        ),
+        norm AS (
+            SELECT era, year, month,
+                   sample_spend_usd * 100.0 / AVG(sample_spend_usd) OVER (PARTITION BY year) AS idx_100,
+                   sample_spend_usd / 1e6 AS spend_m
+            FROM m
+        )
+        SELECT month,
+               ROUND(AVG(CASE WHEN era='Pre_COVID_18_19' THEN idx_100 END), 2) AS pre_covid_index,
+               ROUND(AVG(CASE WHEN era='Post_COVID_21_22' THEN idx_100 END), 2) AS post_covid_index,
+               ROUND(AVG(CASE WHEN era='Pre_COVID_18_19' THEN spend_m END), 3) AS pre_covid_avg_m,
+               ROUND(AVG(CASE WHEN era='Post_COVID_21_22' THEN spend_m END), 3) AS post_covid_avg_m
+        FROM norm GROUP BY 1 ORDER BY 1
+        """
+    ).fetchdf()
+    b22 = con.execute("SELECT SUM(line_amount_usd) AS spend_2022 FROM fact_purchase_line WHERE year = 2022 GROUP BY consumer_key").fetchdf()["spend_2022"].values
+    edges_s = np.arange(0, 8250, 250)
+    cnts_s, _ = np.histogram(np.clip(b22, 0, 8000), bins=edges_s)
+    hist_b = pd.DataFrame({
+        "bin_left": edges_s[:-1], "bin_right": edges_s[1:], "bin_mid": (edges_s[:-1] + edges_s[1:]) / 2,
+        "buyer_count": cnts_s, "mean_all": round(float(np.mean(b22)), 2),
+        "median_all": round(float(np.median(b22)), 2), "p90_all": round(float(np.percentile(b22, 90)), 2),
+    })
+    hs_p = con.execute("SELECT unit_price_usd FROM mart_track_lines WHERE candidate_track = 'Home Storage & Organization' AND unit_price_usd <= 200").fetchdf()["unit_price_usd"].values
+    edges_p = np.arange(0, 72, 2)
+    cnts_p, _ = np.histogram(hs_p[hs_p <= 70], bins=edges_p)
+    hist_p = pd.DataFrame({
+        "bin_left": edges_p[:-1], "bin_right": edges_p[1:], "bin_mid": (edges_p[:-1] + edges_p[1:]) / 2,
+        "line_count": cnts_p, "p25": round(float(np.percentile(hs_p, 25)), 2),
+        "median": round(float(np.percentile(hs_p, 50)), 2), "p75": round(float(np.percentile(hs_p, 75)), 2),
+    })
+    sc_agg = con.execute(
+        """
+        WITH b AS (
+            SELECT f.consumer_key, c.income_tier, COUNT(DISTINCT f.order_date) AS active_days, SUM(f.line_amount_usd) AS spend_2022
+            FROM fact_purchase_line f JOIN dim_consumer c ON f.consumer_key = c.consumer_key
+            WHERE f.year = 2022 AND c.income_tier <> 'Unknown' GROUP BY 1,2
+        )
+        SELECT income_tier, CAST(FLOOR(active_days / 4) * 4 + 2 AS INT) AS days_bin_mid,
+               COUNT(*) AS buyers_in_bin, ROUND(AVG(active_days), 2) AS avg_active_days, ROUND(AVG(spend_2022), 2) AS avg_spend_2022
+        FROM b WHERE active_days <= 150 GROUP BY 1,2 HAVING COUNT(*) >= 5
+        ORDER BY income_tier, days_bin_mid
+        """
+    ).fetchdf()
+    for name, df_extra in [
+        ("heatmap_age_income", hm_ai),
+        ("category_annual_ranks", cat_rk),
+        ("seasonality_pre_post_covid", sea_pp),
+        ("hist_buyer_spend_2022", hist_b),
+        ("hist_storage_price", hist_p),
+        ("scatter_active_days_spend_2022", sc_agg),
+    ]:
+        for d_out in (marts_dir, ev_dir, pbi_dir):
+            df_extra.to_csv(d_out / f"{name}.csv", index=False, encoding="utf-8-sig")
+        exported.append(f"evidence/{name}.csv")
+
     # Save summary json for downstream consumers
     (ev_dir / "etl_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     exported.append("evidence/etl_summary.json")

@@ -4,7 +4,23 @@
 > 作者：**陈凯迪**（扬州大学金融专业硕士在读）｜版本：`v2.0.0`｜报告截点：`2026-12-01`  
 > **非官方作品集声明**：本项目为个人求职商业分析作品集，非亚马逊官方研究报告、非真实企业委托项目。所有单品盈利、盈亏平衡与营运资金测算均基于透明情景假设（`assumption`），不代表真实卖家经营利润承诺。
 
-![离线交互看板首页截图](assets/screenshots/dashboard_p1_demand.png)
+![麦肯锡风格交互看板首页截图](assets/screenshots/dashboard_p1_demand.png)
+
+## 麦肯锡视觉体系与多图种 Exhibit 精华预览 (McKinsey Visual Gallery)
+
+本项目全面采用麦肯锡经典官方色板（`#051c2c` 深墨蓝 / `#153ded` 电光蓝 / `#00a8ed` 天青蓝 / `#3abcf0` 浅空蓝 / `#6395a5` 灰青 / `#ee884c` 暖橙强调）与无竖线咨询三线表，构建 13 张 300-DPI 多图种咨询 Exhibit（覆盖 **折线面积+胶囊趋势箭头、堆叠面积+末端圆标、多段瀑布桥、阴影高光垂直哑铃、三联环形占比图、双直方图+密度轮廓、年龄×收入交叉热力图+Cohort热力图、Top 10 品类平行凹凸排名图、差值箭头柱状图、四象限气泡+趋势散点混合图、聚类回归森林图、100% 成本结构堆叠图、13 周现金轨迹+双二维敏感性热力矩阵**）：
+
+| 麦肯锡招牌瀑布图 (Exhibit 3) | 品类位次平行凹凸图 (Exhibit 8) |
+| :---: | :---: |
+| ![Exhibit 3 Waterfall](assets/charts/fig03_lmdi_growth_decomposition.png) | ![Exhibit 8 Bump Chart](assets/charts/fig08_category_bump_chart.png) |
+
+| 三联环形占比图 (Exhibit 5) | 差值箭头柱状图 (Exhibit 9) |
+| :---: | :---: |
+| ![Exhibit 5 Triple Donuts](assets/charts/fig05_triple_donut_composition.png) | ![Exhibit 9 Diff Arrow Bars](assets/charts/fig09_difference_arrow_tracks.png) |
+
+| 交叉热力矩阵与 Cohort (Exhibit 7) | 单品瀑布与成本结构堆叠 (Exhibit 12) |
+| :---: | :---: |
+| ![Exhibit 7 Dual Heatmaps](assets/charts/fig07_dual_heatmaps.png) | ![Exhibit 12 Unit Economics](assets/charts/fig12_unit_economics_structure.png) |
 
 ---
 

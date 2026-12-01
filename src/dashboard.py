@@ -226,6 +226,11 @@ def build_offline_html_dashboard(cfg: dict[str, Any]) -> Path:
         "scenarios": _df_records(ev / "economics_scenarios.csv"),
         "cashflow_13w": _df_records(ev / "economics_cashflow_13w.csv"),
         "sensitivity": _df_records(ev / "economics_sensitivity.csv"),
+        "heatmap_age_income": _df_records(ev / "heatmap_age_income.csv"),
+        "hist_buyer_spend": _df_records(ev / "hist_buyer_spend_2022.csv"),
+        "hist_storage_price": _df_records(ev / "hist_storage_price.csv"),
+        "cat_annual_ranks": _df_records(ev / "category_annual_ranks.csv"),
+        "scatter_days_spend": _df_records(ev / "scatter_active_days_spend_2022.csv"),
         "econ_config": cfg["economics"],
     }
     data_json = json.dumps(payload, ensure_ascii=False)
@@ -239,20 +244,21 @@ def build_offline_html_dashboard(cfg: dict[str, Any]) -> Path:
 <script src="./plotly.min.js"></script>
 <style>
   :root {{
-    --navy: #1B365D;
-    --slate: #334E68;
-    --teal: #2A9D8F;
-    --orange: #E76F51;
-    --gold: #E9C46A;
-    --bg: #F1F5F9;
+    --navy: #051c2c;
+    --slate: #2d4f9f;
+    --teal: #00a8ed;
+    --blue: #153ded;
+    --orange: #ee884c;
+    --gold: #3abcf0;
+    --bg: #f8fafc;
     --card: #FFFFFF;
-    --text: #0F172A;
+    --text: #051c2c;
     --muted: #64748B;
     --border: #E2E8F0;
-    --pass: #15803D;
-    --pass-bg: #DCFCE7;
-    --warn: #B45309;
-    --warn-bg: #FEF3C7;
+    --pass: #153ded;
+    --pass-bg: #dbeafe;
+    --warn: #c2410c;
+    --warn-bg: #ffedd5;
     --danger: #B91C1C;
     --danger-bg: #FEE2E2;
   }}
@@ -264,7 +270,8 @@ def build_offline_html_dashboard(cfg: dict[str, Any]) -> Path:
     line-height: 1.5;
   }}
   header {{
-    background: linear-gradient(135deg, var(--navy) 0%, #244775 100%);
+    background: #051c2c;
+    border-left: 8px solid #153ded;
     color: #fff;
     padding: 18px 28px;
     display: flex;
@@ -272,7 +279,7 @@ def build_offline_html_dashboard(cfg: dict[str, Any]) -> Path:
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+    box-shadow: 0 2px 10px rgba(5, 28, 44, 0.16);
   }}
   .brand h1 {{ font-size: 1.28rem; font-weight: 700; letter-spacing: 0.3px; }}
   .brand p {{ font-size: 0.82rem; color: #CBD5E1; margin-top: 3px; }}
@@ -487,6 +494,18 @@ def build_offline_html_dashboard(cfg: dict[str, Any]) -> Path:
 
     <div class="card">
       <div class="card-hdr">
+        <span class="card-title">三联麦肯锡环形结构总览（商品形态 · 2022 RFM 集中度 · 全站单价带）</span>
+        <span class="badge badge-hist">Donut Composition</span>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;">
+        <div id="chart-p1-donut1" style="height:260px;"></div>
+        <div id="chart-p1-donut2" style="height:260px;"></div>
+        <div id="chart-p1-donut3" style="height:260px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
         <span class="card-title">月度样本商品支出与活跃买家数趋势（支持鼠标悬停与缩放）</span>
         <span class="badge badge-hist" id="p1-filter-status">全部 60 个月 · 名义美元</span>
       </div>
@@ -561,6 +580,19 @@ def build_offline_html_dashboard(cfg: dict[str, Any]) -> Path:
       </div>
       <div id="chart-p2-cohort" class="chart-box-tall"></div>
       <div class="chart-footer">首次观察月份 ≠ 首次注册/首购日期；超出 2022-12 观察截点的单元格显式遮蔽为 null，避免右删失伪下跌。</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hdr"><span class="card-title">年龄 × 家庭收入交叉热力矩阵（5年人均支出，n≥30）</span></div>
+        <div id="chart-p2-age-income-hm" class="chart-box"></div>
+        <div class="chart-footer">35–64 岁高收入家庭人均 5 年支出超 $14K–$15K，为多件套装核心客群。</div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><span class="card-title">2022 活跃买家年度支出分布直方图（中位 $1,344 vs 均值 $2,204）</span></div>
+        <div id="chart-p2-hist" class="chart-box"></div>
+        <div class="chart-footer">典型右偏长尾分布，支持非参数检验与 log1p 稳健回归设定。</div>
+      </div>
     </div>
 
     <div class="grid-2">
@@ -767,7 +799,7 @@ def build_offline_html_dashboard(cfg: dict[str, Any]) -> Path:
 <script>
 const DATA = {data_json};
 let CURRENT_LANG = 'zh';
-const NAVY = '#1B365D', SLATE = '#4A6572', TEAL = '#2A9D8F', ORANGE = '#E76F51', GOLD = '#E9C46A', RED = '#C0392B', GRAY = '#94A3B8';
+const NAVY = '#051c2c', SLATE = '#2d4f9f', TEAL = '#00a8ed', BLUE = '#153ded', ORANGE = '#ee884c', GOLD = '#3abcf0', RED = '#c2410c', GRAY = '#94a3b8';
 const PLOT_CFG = {{ responsive: true, displayModeBar: false }};
 
 const fmtUSD = (v, d=2) => '$' + Number(v).toLocaleString('en-US', {{minimumFractionDigits: d, maximumFractionDigits: d}});
@@ -828,6 +860,30 @@ function renderPage1() {{
     <div class="kpi-card"><div class="kpi-label">样本活跃买家规模</div><div class="kpi-value">${{buyersLabel}}</div><div class="kpi-sub">5年平衡面板固定买家 ${{fmtInt(DATA.etl_summary.balanced_panel_buyers)}} 人</div></div>
     <div class="kpi-card accent"><div class="kpi-label">加权平均商品单价 (ASP)</div><div class="kpi-value">${{fmtUSD(weightedASP, 2)}}</div><div class="kpi-sub">每购买记录均额 ${{fmtUSD(totalSpend/totalLines, 2)}}</div></div>
   `;
+
+  // McKinsey Triple Donuts on Page 1
+  const physS = DATA.etl_summary.physical_spend_usd;
+  const digS = DATA.etl_summary.valid_spend_usd - physS;
+  Plotly.newPlot('chart-p1-donut1', [{{
+    type: 'pie', hole: 0.60, values: [physS, digS], labels: ['实体物理商品', '数字/礼品卡(排除)'],
+    marker: {{ colors: [NAVY, GOLD] }}, textinfo: 'percent', hoverinfo: 'label+value+percent'
+  }}], {{ title: {{text: '实体商品占比 96.8%', font: {{size: 12, color: NAVY}}}}, margin: {{t: 34, b: 16, l: 10, r: 10}}, legend: {{orientation: 'h', y: -0.05}} }}, PLOT_CFG);
+
+  const rfmMap = Object.fromEntries(DATA.rfm.map(r => [r.rfm_segment, r.total_spend_usd]));
+  Plotly.newPlot('chart-p1-donut2', [{{
+    type: 'pie', hole: 0.60,
+    values: [rfmMap['High-Value Core']||0, rfmMap['High-Spend Cooling']||0, (rfmMap['Active Loyal']||0)+(rfmMap['Moderate Activity']||0), (rfmMap['Low-Activity / Dormant-in-Sample']||0)+(rfmMap['Recent Light']||0)],
+    labels: ['High-Value Core', 'High-Spend Cooling', 'Active & Moderate', 'Low-Activity & Light'],
+    marker: {{ colors: [NAVY, BLUE, TEAL, '#cbd5e1'] }}, textinfo: 'percent'
+  }}], {{ title: {{text: 'Top 20.5% 买家贡献 46.5%', font: {{size: 12, color: NAVY}}}}, margin: {{t: 34, b: 16, l: 10, r: 10}}, legend: {{orientation: 'h', y: -0.08}} }}, PLOT_CFG);
+
+  const pbMap = Object.fromEntries(DATA.price_bands.map(r => [r.price_band, r.sample_spend_usd]));
+  Plotly.newPlot('chart-p1-donut3', [{{
+    type: 'pie', hole: 0.60,
+    values: [pbMap['<$10']||0, pbMap['$10-$20']||0, pbMap['$20-$35']||0, pbMap['$35-$60']||0, (pbMap['$60-$100']||0)+(pbMap['>$100']||0)],
+    labels: ['<$10', '$10-$20', '$20-$35', '$35-$60', '>$60'],
+    marker: {{ colors: ['#cbd5e1', GOLD, BLUE, SLATE, ORANGE] }}, textinfo: 'percent'
+  }}], {{ title: {{text: '$10–$60 价格带占 58.7%', font: {{size: 12, color: NAVY}}}}, margin: {{t: 34, b: 16, l: 10, r: 10}}, legend: {{orientation: 'h', y: -0.05}} }}, PLOT_CFG);
 
   Plotly.newPlot('chart-p1-monthly', [
     {{ x: rows.map(r => r.year_month), y: rows.map(r => r[spendKey]), type: 'scatter', mode: 'lines+markers', name: usdMode==='real'?'CPI实际支出(USD)':'名义支出(USD)', line: {{color: NAVY, width: 2.4}}, marker: {{size: 4}} }},
@@ -915,6 +971,34 @@ function renderPage2() {{
   }}], {{ margin: {{t: 15, r: 20, b: 40, l: 130}} }}, PLOT_CFG);
 
   renderPage2Demo();
+
+  // Age x Income Cross Heatmap on Page 2
+  const ages = ['18 - 24 years', '25 - 34 years', '35 - 44 years', '45 - 54 years', '55 - 64 years', '65 and older'];
+  const incs = ['Low (<$50k)', 'Mid ($50k-$99k)', 'High ($100k+)'];
+  const zAI = ages.map(a => incs.map(inc => {{
+    const rec = DATA.heatmap_age_income.find(r => r.age_group === a && r.income_tier === inc);
+    return rec ? rec.mean_spend_5yr : null;
+  }}));
+  Plotly.newPlot('chart-p2-age-income-hm', [{{
+    z: zAI, x: ['低收入 (<$50k)', '中等收入 ($50k-$99k)', '高收入 ($100k+)'], y: ages,
+    type: 'heatmap', colorscale: 'Blues', reversescale: false,
+    text: zAI.map(row => row.map(v => v ? '$' + Math.round(v).toLocaleString() : 'n<30')),
+    texttemplate: '%{{text}}', textfont: {{size: 11}}
+  }}], {{ margin: {{t: 15, r: 20, b: 45, l: 110}} }}, PLOT_CFG);
+
+  // 2022 Buyer Annual Spend Histogram on Page 2
+  const hb = DATA.hist_buyer_spend;
+  Plotly.newPlot('chart-p2-hist', [{{
+    x: hb.map(r => r.bin_mid), y: hb.map(r => r.buyer_count), type: 'bar', name: '买家人数',
+    marker: {{ color: TEAL, line: {{color: '#fff', width: 0.6}} }}
+  }}], {{
+    margin: {{t: 18, r: 20, b: 45, l: 55}},
+    xaxis: {{ title: '2022 年单买家支出 (USD)' }}, yaxis: {{ title: '买家人数' }},
+    shapes: [
+      {{ type: 'line', x0: hb[0].median_all, x1: hb[0].median_all, y0: 0, y1: 720, line: {{color: BLUE, dash: 'dash', width: 2}} }},
+      {{ type: 'line', x0: hb[0].mean_all, x1: hb[0].mean_all, y0: 0, y1: 720, line: {{color: ORANGE, dash: 'dash', width: 2}} }}
+    ]
+  }}, PLOT_CFG);
 
   const rs = DATA.rfm_sens;
   document.getElementById('tbl-p2-rfm-sens').innerHTML = `
