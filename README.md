@@ -1,16 +1,15 @@
 # 亚马逊美国站消费需求分析与跨境电商选品决策
 **Amazon US Consumer Analytics & Cross-border Product Selection**
 
-> 作者：**陈凯迪**（扬州大学金融专业硕士在读）｜版本：`v2.1.0`｜报告截点：`2026-12-01`  
-> **非官方作品集声明**：本项目为个人求职商业分析作品集，非亚马逊官方研究报告、非真实企业委托项目。所有单品盈利、盈亏平衡与营运资金测算均基于透明情景假设（`assumption`），不代表真实卖家经营利润承诺。
+
 
 ![麦肯锡风格交互看板首页截图](assets/screenshots/dashboard_p1_demand.png)
 
-## 麦肯锡视觉体系与多图种 Exhibit 精华预览 (McKinsey Visual Gallery)
+## 多图种 Exhibit 精华预览 
 
-本项目全面采用麦肯锡经典官方色板（`#051c2c` 深墨蓝 / `#153ded` 电光蓝 / `#00a8ed` 天青蓝 / `#3abcf0` 浅空蓝 / `#6395a5` 灰青 / `#ee884c` 暖橙强调）与无竖线咨询三线表，构建 13 张 300-DPI 多图种咨询 Exhibit（覆盖 **折线面积+胶囊趋势箭头、堆叠面积+末端圆标、多段瀑布桥、阴影高光垂直哑铃、三联环形占比图、双直方图+密度轮廓、年龄×收入交叉热力图+Cohort热力图、Top 10 品类平行凹凸排名图、差值箭头柱状图、四象限气泡+趋势散点混合图、聚类回归森林图、100% 成本结构堆叠图、13 周现金轨迹+双二维敏感性热力矩阵**）：
+本项目全面采用经典色板（`#051c2c` 深墨蓝 / `#153ded` 电光蓝 / `#00a8ed` 天青蓝 / `#3abcf0` 浅空蓝 / `#6395a5` 灰青 / `#ee884c` 暖橙强调）与无竖线咨询三线表构建多图种咨询 Exhibit（覆盖 **折线面积+胶囊趋势箭头、堆叠面积+末端圆标、多段瀑布桥、阴影高光垂直哑铃、三联环形占比图、双直方图+密度轮廓、年龄×收入交叉热力图+Cohort热力图、Top 10 品类平行凹凸排名图、差值箭头柱状图、四象限气泡+趋势散点混合图、聚类回归森林图、100% 成本结构堆叠图、13 周现金轨迹+双二维敏感性热力矩阵**）：
 
-| 麦肯锡招牌瀑布图 (Exhibit 3) | 品类位次平行凹凸图 (Exhibit 8) |
+| 瀑布图 (Exhibit 3) | 品类位次平行凹凸图 (Exhibit 8) |
 | :---: | :---: |
 | ![Exhibit 3 Waterfall](assets/charts/fig03_lmdi_growth_decomposition.png) | ![Exhibit 8 Bump Chart](assets/charts/fig08_category_bump_chart.png) |
 
@@ -24,20 +23,19 @@
 
 ---
 
-## 核心交付物导航 (Key Deliverables)
+## 核心交付物 (Key Deliverables)
 
-| 交付文件 | 核心内容 | 验证状态 |
-| --- | --- | --- |
-| [独立横向视觉作品集 (PDF)](reports/Amazon_US_Consumer_Analytics_Visual_Portfolio.pdf) | **17 页 A4 横版大字号麦肯锡图表与决策评分表独立作品集（作者精修版）**（13 张 Exhibit + 3 大底表 + Go/No-Go 评分卡） | 17 页横向 `842×595pt`、微软雅黑大字号、全中文精修版验收通过 |
-| [Tableau Public 2025.1 交互工作簿 (.twbx)](dashboard/tableau/Amazon_US_Consumer_Analytics_McKinsey.twbx) | **17 个原生 `.hyper` 提取 + 17 张大字号工作表 + 5 张 `1600×960` 麦肯锡宽屏仪表板**（附 [使用说明](dashboard/tableau/README.md)） | **本机 Tableau Public 2025.1 实测 1.16 秒零报错打开、17/17 Hyper 查询 `rk=ok`** |
-| [中文商业分析报告 (PDF)](reports/Amazon_US_Consumer_Analytics.pdf) | 22 页企业咨询风 A4 报告（附 [HTML 源文件](reports/Amazon_US_Consumer_Analytics.html)） | 22 页、微软雅黑嵌入、26 个可点击链接、逐页视觉验收通过 |
-| [动态 Excel 选品盈利模型](models/Amazon_US_Product_Selection_Model.xlsx) | 10 张工作表、894 条动态公式、三情景、二维敏感性与 13 周现金流峰值 | **原生 Excel 16.0 COM 实测 0 错误、5 项输入联动、15 组情景与 Python 偏差 $0.0000** |
-| [5 页离线交互 HTML 看板](dashboard/html/index.html) | 本地打包 `plotly.min.js`（零 CDN）、中英切换、选品权重与 What-If 模拟器 | Chrome 无头桌面（1440px）与窄屏（430px）实测通过 |
-| [Power BI 导入套件](dashboard/powerbi/README.md) | 18 张匿名聚合 CSV 集市、参数化 Power Query M 脚本与 14 项 DAX 度量 | 本机未装 Power BI Desktop，不伪造 PBIX，素材开箱即用 |
-| [DuckDB SQL 流水线](sql/01_ods_dwd.sql) | ODS→DWD 星型建模、DWS 集市、17 项质量门禁 + [MySQL 8 适配](sql/mysql8_adapter.sql) | 17/17 SQL 门禁 PASS，95/95 DuckDB vs Pandas 对账最大偏差 $0.0000 |
-| [结论证据映射表](docs/claim_evidence_map.csv) | 报告 10 条核心定量发现与底表/脚本/图表逐条溯源 | 全链路可审计 |
-| [数据质量报告](docs/data_quality_report.md) | 185 万行原始记录 100% 审计、缺失治理与 5 种口径敏感性 | 完整闭环 |
-| [面试指南与复核清单](docs/interview_guide.md) | 30/90 秒话术、5 分钟演示、30 道实战技术题、简历素材与 [作者清单](docs/author_review_checklist.md) | 全部绑定真实数字与文件 |
+| 交付文件 | 核心内容 |
+| --- | --- |
+| [独立横向视觉作品集 (PDF)](reports/Amazon_US_Consumer_Analytics_Visual_Portfolio.pdf) | **图表与决策评分表项目**（13 张 Exhibit + 3 大底表 + Go/No-Go 评分卡） |
+| [Tableau Public 2025.1 交互工作簿 (.twbx)](dashboard/tableau/Amazon_US_Consumer_Analytics_McKinsey.twbx) | **17 个原生 `.hyper` 提取 + 17 张大字号工作表 + 5 张 `1600×960` 宽屏仪表板**（附 [使用说明](dashboard/tableau/README.md)） |
+| [中文商业分析报告 (PDF)](reports/Amazon_US_Consumer_Analytics.pdf) | 22 页企业咨询报告（附 [HTML 源文件](reports/Amazon_US_Consumer_Analytics.html)） |
+| [动态 Excel 选品盈利模型](models/Amazon_US_Product_Selection_Model.xlsx) | 10 张工作表、894 条动态公式、三情景、二维敏感性与 13 周现金流峰值 |
+| [5 页离线交互 HTML 看板](dashboard/html/index.html) | 本地打包 `plotly.min.js`（零 CDN）、中英切换、选品权重与 What-If 模拟器 | 
+| [Power BI 导入套件](dashboard/powerbi/README.md) | 18 张匿名聚合 CSV 集市、参数化 Power Query M 脚本与 14 项 DAX 度量 |
+| [DuckDB SQL 流水线](sql/01_ods_dwd.sql) | ODS→DWD 星型建模、DWS 集市、17 项质量门禁 + [MySQL 8 适配](sql/mysql8_adapter.sql) |
+| [结论证据映射表](docs/claim_evidence_map.csv) | 报告 10 条核心定量发现与底表/脚本/图表逐条溯源 |
+| [数据质量报告](docs/data_quality_report.md) | 185 万行原始记录审计、缺失治理与 5 种口径敏感性 |
 
 ---
 
@@ -65,11 +63,11 @@ Amazon-US-Consumer-Analytics/
 ├── scripts/                          # run_all.py, verify_excel_com.ps1, package_portfolio.py
 ├── tests/                            # pytest 全链路数据质量、对账、隐私、Excel/PDF 测试
 ├── notebooks/                        # 已实跑含输出的核心分析 Notebook
-├── evidence/                         # 经隐私审查的匿名聚合 CSV 证据表（可公开发布）
+├── evidence/                         # 经隐私审查的匿名聚合 CSV 证据表
 ├── dashboard/{tableau,html,powerbi}/ # Tableau 2025.1 .twbx（17 .hyper/5 仪表板）+ 离线 HTML 看板 + Power BI 套件
 ├── models/                           # 原生 Excel 16.0 验证通过的 10 表动态盈利模型 (.xlsx)
-├── reports/                          # 22 页中文报告 PDF + 18 页 A4 横版大字号视觉作品集 PDF
-├── assets/{charts,screenshots}/      # 13 张 300-DPI 麦肯锡静态图 + 看板桌面/窄屏实测截图
+├── reports/                          # 22 页中文报告 PDF + 17 页 A4 横版大字号视觉作品集 PDF
+├── assets/{charts,screenshots}/      # 看板桌面/窄屏实测截图
 ├── docs/                             # 数据清单、字典、质量报告、证据映射、市场核验清单、面试指南
 └── logs/                             # 阶段进度日志、Excel COM 审计与结构化运行清单
 ```
