@@ -366,19 +366,19 @@ def generate_all_charts(cfg: dict[str, Any]) -> list[str]:
         tot = sum(sizes)
         # Clean legend below each donut with exact percentages
         leg_labels = [f"{lbl}: {v*100/tot:.1f}%" for lbl, v in zip(labels, sizes)]
-        ax_d.legend(wedges, leg_labels, loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=1, fontsize=7.8, handlelength=1.1)
+        ax_d.legend(wedges, leg_labels, loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=1, fontsize=8.3, handlelength=1.1)
 
     # Ring A: Physical vs Non-Physical Spend
     phys_s = etl["physical_spend_usd"]
     dig_s = etl["valid_spend_usd"] - phys_s
     draw_mck_donut(
         axes[0], [phys_s, dig_s],
-        ["实体物理商品 (选品范围)", "礼品卡/电子书/服务 (排除)"],
+        ["实体物理商品（选品范围）", "礼品卡/电子书/服务（排除）"],
         [MCK_INK, MCK_SKY],
-        f"{phys_s*100/etl['valid_spend_usd']:.1f}%", "实体商品支出占比", "A. 实体商品 vs 数字服务结构"
+        f"{phys_s*100/etl['valid_spend_usd']:.1f}%", "实体商品支出占比", "A. 实体商品与数字服务结构"
     )
 
-    # Ring B: 2022 RFM Value Concentration (grouped cleanly into 4 rings)
+    # Ring B: 2022 RFM Value Concentration (grouped cleanly into 4 rings, 100% Chinese labels)
     rfm_top = rfm_df.set_index("rfm_segment")["total_spend_usd"]
     rfm_vals = [
         rfm_top.get("High-Value Core", 0),
@@ -388,9 +388,14 @@ def generate_all_charts(cfg: dict[str, Any]) -> list[str]:
     ]
     draw_mck_donut(
         axes[1], rfm_vals,
-        ["High-Value Core (20.5%买家)", "High-Spend Cooling (16.8%)", "Active & Moderate (24.7%)", "Low-Activity & Light (38.0%)"],
+        [
+            "高价值核心客群（占20.5%买家）",
+            "高消费降温客群（占16.8%买家）",
+            "活跃与中等客群（占24.7%买家）",
+            "低活跃与轻度客群（占38.0%买家）",
+        ],
         [MCK_INK, MCK_BLUE, MCK_CYAN, "#cbd5e1"],
-        "46.5%", "Top 20.5% 买家贡献", "B. 2022 RFM 支出集中度"
+        "46.5%", "头部 20.5% 买家贡献", "B. 2022 RFM 支出集中度"
     )
 
     # Ring C: Price Band Spend Share
@@ -404,11 +409,10 @@ def generate_all_charts(cfg: dict[str, Any]) -> list[str]:
         f"{sweet_pct:.1f}%", "$10–$60 支出占比", "C. 全站单价带支出占比"
     )
 
-    fig.subplots_adjust(top=0.78, bottom=0.24, wspace=0.18)
-    _mck_header(fig, "Exhibit 5｜三联麦肯锡环形占比图 (Triple Donut Composition)",
+    fig.subplots_adjust(top=0.78, bottom=0.22, wspace=0.20)
+    _mck_header(fig, "图表 5｜三联麦肯锡环形占比图",
                 "96.8% 为实体商品，头部 20.5% 买家贡献近半支出，$10–$60 价格带为核心主战场",
                 "从商品形态、客群价值集中度与价格带三个维度解剖 $43.13M 样本总支出结构")
-    _mck_footer(fig, "Source: Open E-commerce 1.0 (2018–2022 & 2022 12m RFM)｜Evidence: observed_historical")
     generated.append(_save(fig, out_dir / "fig05_triple_donut_composition.png"))
 
     # =========================================================================
@@ -521,42 +525,53 @@ def generate_all_charts(cfg: dict[str, Any]) -> list[str]:
     generated.append(_save(fig, out_dir / "fig07_dual_heatmaps.png"))
 
     # =========================================================================
-    # Exhibit 08: McKinsey Signature Bump / Parallel Ranking Chart (04.webp style!!)
+    # Exhibit 08: McKinsey Signature Bump / Parallel Ranking Chart (100% Chinese labels!)
     # =========================================================================
-    fig, ax = plt.subplots(figsize=(11.0, 5.1))
+    fig, ax = plt.subplots(figsize=(11.0, 5.2))
     years = [2018, 2019, 2020, 2021, 2022]
     piv_rk = cat_rk.pivot(index="clean_category", columns="year", values="annual_rank")[years]
     piv_sp = cat_rk.pivot(index="clean_category", columns="year", values="spend_usd")[years]
+
+    cat_zh_map = {
+        "ABIS_BOOK": "纸质图书",
+        "GIFT_CARD": "礼品卡",
+        "PET_FOOD": "宠物食品",
+        "SHOES": "鞋靴服饰",
+        "NOTEBOOK_COMPUTER": "笔记本电脑",
+        "NUTRITIONAL_SUPPLEMENT": "营养保健品",
+        "HEADPHONES": "耳机音频",
+        "SHIRT": "上衣衬衫",
+        "HEALTH_PERSONAL_CARE": "个护健康",
+        "PANTS": "裤装服饰",
+    }
 
     # Classify Stalwarts / Gainers / Decliners by 2018 -> 2022 rank change
     for cat in piv_rk.index:
         ranks = piv_rk.loc[cat].values
         delta = int(ranks[0] - ranks[-1])  # positive = improved rank (moved up)
         if delta >= 2:
-            col, lw, ms, alpha, fw, z = MCK_CYAN, 2.6, 8.5, 1.0, "bold", 5
+            col, lw, ms, alpha, fw, z = MCK_CYAN, 2.7, 8.8, 1.0, "bold", 5
         elif ranks[-1] <= 2:
-            col, lw, ms, alpha, fw, z = MCK_BLUE, 2.6, 8.5, 1.0, "bold", 5
+            col, lw, ms, alpha, fw, z = MCK_BLUE, 2.7, 8.8, 1.0, "bold", 5
         elif delta <= -2:
-            col, lw, ms, alpha, fw, z = MCK_ORANGE, 2.3, 8.0, 0.95, "bold", 4
+            col, lw, ms, alpha, fw, z = MCK_ORANGE, 2.4, 8.2, 0.95, "bold", 4
         else:
-            col, lw, ms, alpha, fw, z = "#cbd5e1", 1.5, 6.5, 0.85, "normal", 2
+            col, lw, ms, alpha, fw, z = "#cbd5e1", 1.6, 6.8, 0.88, "normal", 2
         ax.plot(years, ranks, color=col, lw=lw, marker="o", ms=ms, alpha=alpha, zorder=z)
-        short_cat = cat.replace("_", " ").title()
-        if len(short_cat) > 22:
-            short_cat = short_cat[:20] + "…"
-        # Left & Right direct labels (04.webp exact signature!)
+        short_cat = cat_zh_map.get(cat, cat.replace("_", " "))
+        # Left & Right direct Chinese labels
         ax.text(2017.88, ranks[0], f"#{int(ranks[0])} {short_cat}", ha="right", va="center",
-                fontsize=8.1, fontweight=fw, color=MCK_INK if z >= 4 else "#64748b")
+                fontsize=9.2, fontweight=fw, color=MCK_INK if z >= 4 else "#64748b")
         sp22 = piv_sp.loc[cat, 2022] / 1e3
-        arrow_sym = f"▲+{delta}" if delta > 0 else (f"▼{delta}" if delta < 0 else "—")
-        ax.text(2022.12, ranks[-1], f"#{int(ranks[-1])} {short_cat} (${sp22:,.0f}K, {arrow_sym})", ha="left", va="center",
-                fontsize=8.1, fontweight=fw, color=col if z >= 4 else "#64748b")
+        arrow_sym = f"▲+{delta}" if delta > 0 else (f"▼{delta}" if delta < 0 else "持平")
+        ax.text(2022.12, ranks[-1], f"#{int(ranks[-1])} {short_cat}（${sp22:,.0f}K，{arrow_sym}）", ha="left", va="center",
+                fontsize=9.2, fontweight=fw, color=col if z >= 4 else "#64748b")
 
     ax.invert_yaxis()
     ax.set_xticks(years)
-    ax.set_xticklabels([str(y) for y in years], fontsize=9.5, fontweight="bold", color=MCK_INK)
+    ax.set_xticklabels([f"{y}年" for y in years], fontsize=10.0, fontweight="bold", color=MCK_INK)
     ax.xaxis.tick_top()
-    ax.set_xlim(2016.25, 2024.35)
+    ax.set_xlim(2016.65, 2023.95)
     ax.set_ylim(10.6, 0.4)
     ax.set_yticks([])
     for sp in ("top", "right", "bottom", "left"):
@@ -564,20 +579,20 @@ def generate_all_charts(cfg: dict[str, Any]) -> list[str]:
     for y_v in years:
         ax.axvline(y_v, color="#f1f5f9", lw=1.2, zorder=0)
 
-    # Custom McKinsey legend at top right
+    # Custom McKinsey legend at bottom center (100% Chinese)
     h_leg = [
-        plt.Line2D([0], [0], color=MCK_BLUE, marker="o", lw=2.5, label="头部稳固品类 (Top 2)"),
-        plt.Line2D([0], [0], color=MCK_CYAN, marker="o", lw=2.5, label="排名跃升品类 (上升 ≥2 位)"),
-        plt.Line2D([0], [0], color=MCK_ORANGE, marker="o", lw=2.3, label="排名回落品类 (下降 ≥2 位)"),
-        plt.Line2D([0], [0], color="#cbd5e1", marker="o", lw=1.5, label="位次平稳品类"),
+        plt.Line2D([0], [0], color=MCK_BLUE, marker="o", lw=2.6, label="头部稳固品类（前2名）"),
+        plt.Line2D([0], [0], color=MCK_CYAN, marker="o", lw=2.6, label="排名跃升品类（上升 ≥2 位）"),
+        plt.Line2D([0], [0], color=MCK_ORANGE, marker="o", lw=2.4, label="排名回落品类（下降 ≥2 位）"),
+        plt.Line2D([0], [0], color="#cbd5e1", marker="o", lw=1.6, label="位次平稳品类"),
     ]
-    ax.legend(handles=h_leg, loc="lower center", bbox_to_anchor=(0.5, -0.09), ncol=4, fontsize=8.0)
+    ax.legend(handles=h_leg, loc="lower center", bbox_to_anchor=(0.5, -0.09), ncol=4, fontsize=8.6)
 
     fig.subplots_adjust(top=0.80, bottom=0.14)
-    _mck_header(fig, "Exhibit 8｜麦肯锡平行线 / 凹凸排名图 (Bump Ranking Chart)",
-                "Top 10 已知品类五年位次演变：居家消费与个人日常类目排名持续上行",
+    _mck_header(fig, "图表 8｜麦肯锡平行线 / 凹凸排名图",
+                "前 10 大已知品类五年位次演变：居家消费与个人日常类目排名持续上行",
                 "按年度样本商品支出对前 10 大已知品类排名（2018–2022）；右侧标注 2022 年支出与五年位次净变动")
-    _mck_footer(fig, "Source: Open E-commerce 1.0 (Excl. UNKNOWN category)｜Evidence: observed_historical")
+    _mck_footer(fig, "数据来源：Open E-commerce 1.0（剔除未知类目）｜证据口径：历史实证")
     generated.append(_save(fig, out_dir / "fig08_category_bump_chart.png"))
 
     # =========================================================================
@@ -711,9 +726,9 @@ def generate_all_charts(cfg: dict[str, Any]) -> list[str]:
     generated.append(_save(fig, out_dir / "fig10_bubble_scatter_combo.png"))
 
     # =========================================================================
-    # Exhibit 11: Clustered Robust OLS Forest Plot + ML Lollipop/Bar Benchmark (08.webp reference line!)
+    # Exhibit 11: Clustered Robust OLS Forest Plot + ML Lollipop/Bar Benchmark (Zero-overlap layout!)
     # =========================================================================
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.6), gridspec_kw={"width_ratios": [1.12, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.9), gridspec_kw={"width_ratios": [1.12, 1.0]})
 
     ols_p = ols_df[ols_df["term"] != "const"].copy()
     name_map = {
@@ -736,12 +751,17 @@ def generate_all_charts(cfg: dict[str, Any]) -> list[str]:
         col = MCK_BLUE if (r["p_value"] < 0.05 and r["coef"] > 0) else (MCK_ORANGE if r["p_value"] < 0.05 else MCK_GRAY)
         ax1.errorbar(r["coef"], idx_i, xerr=[[r["coef"] - r["ci95_low"]], [r["ci95_high"] - r["coef"]]],
                      fmt="o", color=col, ecolor=col, capsize=3, lw=1.8, ms=6.0, zorder=4)
-        ax1.text(r["ci95_high"] + 0.015, idx_i, f"{r['coef']:+.3f}", va="center", fontsize=7.6, fontweight="bold" if r["p_value"] < 0.05 else "normal", color=col)
+        if r["coef"] < 0 and r["ci95_high"] < 0.015:
+            ax1.text(r["ci95_low"] - 0.014, idx_i, f"{r['coef']:+.3f}", ha="right", va="center",
+                     fontsize=7.8, fontweight="bold" if r["p_value"] < 0.05 else "normal", color=col)
+        else:
+            ax1.text(r["ci95_high"] + 0.014, idx_i, f"{r['coef']:+.3f}", ha="left", va="center",
+                     fontsize=7.8, fontweight="bold" if r["p_value"] < 0.05 else "normal", color=col)
     ax1.set_yticks(yo)
-    ax1.set_yticklabels(ols_p["label"], fontsize=8.2)
-    ax1.set_xlim(-0.16, 0.58)
+    ax1.set_yticklabels(ols_p["label"], fontsize=8.3)
+    ax1.set_xlim(-0.24, 0.58)
     ax1.set_xlabel("回归系数与 95% 用户聚类稳健置信区间（零线为基准）")
-    ax1.set_title("A. 家居收纳季度支出 log1p(S) 聚类稳健回归", loc="left", pad=8)
+    ax1.set_title("A. 家居收纳季度支出 log1p(S) 聚类稳健回归", loc="left", pad=22)
     _clean_axes(ax1, "x")
 
     ml_test = ml_df[ml_df["split"].str.contains("Test")].copy()
@@ -749,24 +769,35 @@ def generate_all_charts(cfg: dict[str, Any]) -> list[str]:
     ax2.bar(xm - 0.18, ml_test["roc_auc"], width=0.32, color=MCK_INK, zorder=3, label="ROC-AUC")
     ax2.bar(xm + 0.18, ml_test["pr_auc"], width=0.32, color=MCK_CYAN, zorder=3, label="PR-AUC")
     ax2_r = ax2.twinx()
-    ax2_r.plot(xm, ml_test["brier_score"], color=MCK_ORANGE, marker="D", ms=6.5, lw=2.0, zorder=5, label="Brier 校准误差 (越低越佳)")
+    ax2_r.plot(xm, ml_test["brier_score"], color=MCK_ORANGE, marker="D", ms=6.5, lw=2.2, zorder=5, label="Brier 校准误差（越低越佳）")
     ax2_r.set_ylim(0, 0.85)
     ax2_r.set_ylabel("Brier Score（概率校准误差）", color=MCK_ORANGE)
     ax2_r.spines["top"].set_visible(False)
     for idx_i, (_, r) in enumerate(ml_test.iterrows()):
-        ax2.text(idx_i - 0.18, r["roc_auc"] + 0.012, f"{r['roc_auc']:.3f}", ha="center", fontsize=7.8, fontweight="bold", color=MCK_INK)
-        ax2.text(idx_i + 0.18, r["pr_auc"] + 0.012, f"{r['pr_auc']:.3f}", ha="center", fontsize=7.8, fontweight="bold", color=MCK_BLUE)
+        ax2.text(idx_i - 0.18, r["roc_auc"] + 0.012, f"{r['roc_auc']:.3f}", ha="center", fontsize=7.9, fontweight="bold", color=MCK_INK)
+        ax2.text(idx_i + 0.18, r["pr_auc"] + 0.012, f"{r['pr_auc']:.3f}", ha="center", fontsize=7.9, fontweight="bold", color=MCK_BLUE)
+        if idx_i > 0:
+            ax2_r.text(
+                idx_i, r["brier_score"] + 0.032, f"{r['brier_score']:.3f}",
+                ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=MCK_ORANGE,
+                bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.88),
+                zorder=6,
+            )
     ax2.set_xticks(xm)
-    ax2.set_xticklabels(["Naive基线", "Logistic\n(时间测试)", "HistGBDT\n(时间测试)", "Logistic\n(未见用户)"], fontsize=8.0)
+    ax2.set_xticklabels(["Naive基线", "Logistic\n(时间测试)", "HistGBDT\n(时间测试)", "Logistic\n(未见用户)"], fontsize=8.2)
     ax2.set_ylim(0.50, 1.08)
     ax2.set_ylabel("AUC 分类评估指标")
-    ax2.set_title("B. 未来 90 天复购预测：AUC 柱图 + Brier 折线混合", loc="left", pad=8)
+    ax2.set_title("B. 未来 90 天复购预测：AUC 柱图 + Brier 折线混合", loc="left", pad=22)
     _clean_axes(ax2, "y")
     h1, l1 = ax2.get_legend_handles_labels()
     h2, l2 = ax2_r.get_legend_handles_labels()
-    ax2.legend(h1 + h2, l1 + l2, loc="lower right", fontsize=7.5)
+    ax2.legend(
+        h1 + h2, l1 + l2,
+        loc="upper center", bbox_to_anchor=(0.48, 1.09),
+        ncol=3, fontsize=7.8, frameon=False, columnspacing=1.0, handletextpad=0.45,
+    )
 
-    fig.subplots_adjust(top=0.79, bottom=0.16, wspace=0.32)
+    fig.subplots_adjust(top=0.76, bottom=0.16, wspace=0.30)
     _mck_header(fig, "Exhibit 11｜基准线森林图 + 双轴柱折混合验证图 (Inference & ML Benchmark)",
                 "高收入与后疫情期对家居收纳支出呈显著正向关联；简约 Logistic 校准误差直降 90%",
                 "左：79,472 买家-季度聚类稳健 OLS（Max VIF=1.35）；右：严格时间切分 90 天复购模型对比（零泄漏）")

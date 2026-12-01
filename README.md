@@ -28,7 +28,7 @@
 
 | 交付文件 | 核心内容 | 验证状态 |
 | --- | --- | --- |
-| [独立横向视觉作品集 (PDF)](reports/Amazon_US_Consumer_Analytics_Visual_Portfolio.pdf) | **18 页 A4 横版大字号麦肯锡图表与决策评分表独立作品集**（13 张 Exhibit + 3 大底表 + Go/No-Go 评分卡） | 18 页横向 `842×595pt`、微软雅黑大字号、逐页目视零遮挡验收通过 |
+| [独立横向视觉作品集 (PDF)](reports/Amazon_US_Consumer_Analytics_Visual_Portfolio.pdf) | **17 页 A4 横版大字号麦肯锡图表与决策评分表独立作品集（作者精修版）**（13 张 Exhibit + 3 大底表 + Go/No-Go 评分卡） | 17 页横向 `842×595pt`、微软雅黑大字号、全中文精修版验收通过 |
 | [Tableau Public 2025.1 交互工作簿 (.twbx)](dashboard/tableau/Amazon_US_Consumer_Analytics_McKinsey.twbx) | **17 个原生 `.hyper` 提取 + 17 张大字号工作表 + 5 张 `1600×960` 麦肯锡宽屏仪表板**（附 [使用说明](dashboard/tableau/README.md)） | **本机 Tableau Public 2025.1 实测 1.16 秒零报错打开、17/17 Hyper 查询 `rk=ok`** |
 | [中文商业分析报告 (PDF)](reports/Amazon_US_Consumer_Analytics.pdf) | 22 页企业咨询风 A4 报告（附 [HTML 源文件](reports/Amazon_US_Consumer_Analytics.html)） | 22 页、微软雅黑嵌入、26 个可点击链接、逐页视觉验收通过 |
 | [动态 Excel 选品盈利模型](models/Amazon_US_Product_Selection_Model.xlsx) | 10 张工作表、894 条动态公式、三情景、二维敏感性与 13 周现金流峰值 | **原生 Excel 16.0 COM 实测 0 错误、5 项输入联动、15 组情景与 Python 偏差 $0.0000** |
