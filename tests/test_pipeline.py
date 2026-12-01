@@ -132,3 +132,40 @@ def test_claim_evidence_map_complete():
     cm = pd.read_csv(ROOT / "docs" / "claim_evidence_map.csv")
     assert len(cm) >= 10
     assert cm["evidence_tag"].isin(["observed_historical", "observed_snapshot", "proxy", "assumption", "derived"]).all()
+
+
+def test_tableau_twbx_hyper_integrity_and_no_pii():
+    import xml.etree.ElementTree as ET
+    import zipfile
+
+    twbx = ROOT / "dashboard" / "tableau" / "Amazon_US_Consumer_Analytics_McKinsey.twbx"
+    assert twbx.exists()
+    with zipfile.ZipFile(twbx, "r") as zf:
+        names = zf.namelist()
+        assert "Amazon_US_Consumer_Analytics_McKinsey.twb" in names
+        hypers = [n for n in names if n.startswith("Data/Extracts/") and n.endswith(".hyper")]
+        assert len(hypers) == 17
+        xml_bytes = zf.read("Amazon_US_Consumer_Analytics_McKinsey.twb")
+    root_el = ET.fromstring(xml_bytes)
+    assert len(root_el.findall("./worksheets/worksheet")) == 17
+    assert len(root_el.findall("./dashboards/dashboard")) == 5
+    for csv_f in (ROOT / "dashboard" / "tableau" / "data").glob("*.csv"):
+        txt = csv_f.read_text(encoding="utf-8", errors="ignore")
+        assert re.search(r"\bR_[A-Za-z0-9]{15}\b", txt) is None
+
+
+def test_visual_portfolio_landscape_pdf():
+    pdf_p = ROOT / "reports" / "Amazon_US_Consumer_Analytics_Visual_Portfolio.pdf"
+    assert pdf_p.exists()
+    doc = pymupdf.open(str(pdf_p))
+    try:
+        assert len(doc) == 18
+        for page in doc:
+            assert page.rect.width > page.rect.height
+        fonts = {f[3] for page in doc for f in page.get_fonts() if len(f) >= 4}
+        assert any("YaHei" in f or "SimHei" in f for f in fonts)
+        full_txt = "\n".join(p.get_text() for p in doc)
+        assert "E: ableau" not in full_txt
+        assert "E:\\tableau\\bin\\tabpublic.exe" in full_txt
+    finally:
+        doc.close()

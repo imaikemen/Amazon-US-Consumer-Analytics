@@ -1,0 +1,7 @@
+window_label,rfm_segment,buyers,buyer_share_pct,total_spend_usd,spend_share_pct,median_recency_days,median_active_days,median_monetary_usd
+12m (2022),High-Value Core,999,20.5,4983598.0,46.5,3.0,74.0,4009.45
+12m (2022),High-Spend Cooling,816,16.8,3233347.0,30.1,36.0,58.0,3106.96
+12m (2022),Low-Activity / Dormant-in-Sample,1445,29.7,862593.0,8.0,59.0,10.0,457.74
+12m (2022),Active Loyal,543,11.2,849358.0,7.9,4.0,32.0,1407.49
+12m (2022),Moderate Activity,661,13.6,518651.0,4.8,19.0,15.0,744.59
+12m (2022),Recent Light,404,8.3,279258.0,2.6,5.0,12.0,526.49

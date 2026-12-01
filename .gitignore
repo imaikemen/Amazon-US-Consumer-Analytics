@@ -27,6 +27,7 @@ references/
 # Build & Temporary Outputs
 dist/
 assets/pdf_pages/
+dashboard/tableau/extracts/
 *.tmp
 ~$*.xlsx
 logs/*.log

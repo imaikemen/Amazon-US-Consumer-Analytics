@@ -1,7 +1,7 @@
 # 亚马逊美国站消费需求分析与跨境电商选品决策
 **Amazon US Consumer Analytics & Cross-border Product Selection**
 
-> 作者：**陈凯迪**（扬州大学金融专业硕士在读）｜版本：`v2.0.0`｜报告截点：`2026-12-01`  
+> 作者：**陈凯迪**（扬州大学金融专业硕士在读）｜版本：`v2.1.0`｜报告截点：`2026-12-01`  
 > **非官方作品集声明**：本项目为个人求职商业分析作品集，非亚马逊官方研究报告、非真实企业委托项目。所有单品盈利、盈亏平衡与营运资金测算均基于透明情景假设（`assumption`），不代表真实卖家经营利润承诺。
 
 ![麦肯锡风格交互看板首页截图](assets/screenshots/dashboard_p1_demand.png)
@@ -28,6 +28,8 @@
 
 | 交付文件 | 核心内容 | 验证状态 |
 | --- | --- | --- |
+| [独立横向视觉作品集 (PDF)](reports/Amazon_US_Consumer_Analytics_Visual_Portfolio.pdf) | **18 页 A4 横版大字号麦肯锡图表与决策评分表独立作品集**（13 张 Exhibit + 3 大底表 + Go/No-Go 评分卡） | 18 页横向 `842×595pt`、微软雅黑大字号、逐页目视零遮挡验收通过 |
+| [Tableau Public 2025.1 交互工作簿 (.twbx)](dashboard/tableau/Amazon_US_Consumer_Analytics_McKinsey.twbx) | **17 个原生 `.hyper` 提取 + 17 张大字号工作表 + 5 张 `1600×960` 麦肯锡宽屏仪表板**（附 [使用说明](dashboard/tableau/README.md)） | **本机 Tableau Public 2025.1 实测 1.16 秒零报错打开、17/17 Hyper 查询 `rk=ok`** |
 | [中文商业分析报告 (PDF)](reports/Amazon_US_Consumer_Analytics.pdf) | 22 页企业咨询风 A4 报告（附 [HTML 源文件](reports/Amazon_US_Consumer_Analytics.html)） | 22 页、微软雅黑嵌入、26 个可点击链接、逐页视觉验收通过 |
 | [动态 Excel 选品盈利模型](models/Amazon_US_Product_Selection_Model.xlsx) | 10 张工作表、894 条动态公式、三情景、二维敏感性与 13 周现金流峰值 | **原生 Excel 16.0 COM 实测 0 错误、5 项输入联动、15 组情景与 Python 偏差 $0.0000** |
 | [5 页离线交互 HTML 看板](dashboard/html/index.html) | 本地打包 `plotly.min.js`（零 CDN）、中英切换、选品权重与 What-If 模拟器 | Chrome 无头桌面（1440px）与窄屏（430px）实测通过 |
@@ -64,10 +66,10 @@ Amazon-US-Consumer-Analytics/
 ├── tests/                            # pytest 全链路数据质量、对账、隐私、Excel/PDF 测试
 ├── notebooks/                        # 已实跑含输出的核心分析 Notebook
 ├── evidence/                         # 经隐私审查的匿名聚合 CSV 证据表（可公开发布）
-├── dashboard/{html,powerbi}/         # 5 页离线交互 HTML 看板（本地 Plotly.js）+ Power BI 导入套件
+├── dashboard/{tableau,html,powerbi}/ # Tableau 2025.1 .twbx（17 .hyper/5 仪表板）+ 离线 HTML 看板 + Power BI 套件
 ├── models/                           # 原生 Excel 16.0 验证通过的 10 表动态盈利模型 (.xlsx)
-├── reports/                          # 22 页中文商业分析 PDF 报告及 HTML 打印源文件
-├── assets/{charts,screenshots}/      # 12 张 300-DPI 出版级静态图 + 看板桌面/窄屏实测截图
+├── reports/                          # 22 页中文报告 PDF + 18 页 A4 横版大字号视觉作品集 PDF
+├── assets/{charts,screenshots}/      # 13 张 300-DPI 麦肯锡静态图 + 看板桌面/窄屏实测截图
 ├── docs/                             # 数据清单、字典、质量报告、证据映射、市场核验清单、面试指南
 └── logs/                             # 阶段进度日志、Excel COM 审计与结构化运行清单
 ```
@@ -95,7 +97,7 @@ py -3.11 -m venv .venv
 ## 证据边界、数据限制与许可说明 (Boundaries & License)
 
 - **未获取数据声明**：本环境未获授权的 Amazon Seller Central API / Keepa 商业导出，且直连 Hugging Face `Amazon-Reviews-2023` 出现 SSL 握手中断。依据“不伪造竞品快照、无评论不做假 NLP 痛点”原则，当前市场竞争与评论归因均显式标注 `PENDING`，已交付标准抽样模板 [`docs/market_snapshot_template.csv`](docs/market_snapshot_template.csv) 与 [`docs/market_verification_checklist.md`](docs/market_verification_checklist.md)。
-- **隐私与发布隔离**：原始参与者记录与明细数据库均在 `.gitignore` 与安全打包白名单中严格排除，经正则扫描确认公开文件零原始 `Survey ResponseID` 泄漏。当前仅在本机完成 Git 初始化与提交，未向公网推送。
+- **隐私与发布隔离**：原始参与者记录与明细数据库均在 `.gitignore` 与安全打包白名单中严格排除，经正则扫描确认公开仓库与作品集压缩包零原始 `Survey ResponseID` 泄漏。
 - **许可与 AI 协作声明**：自有代码与模板采用 [MIT License](LICENSE)；第三方数据集（Open E-commerce 1.0 CC0 1.0、US Census/BLS Public Domain）及 6 个参考仓库的许可核验详列于 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [docs/reference_review.md](docs/reference_review.md)。项目工程实现与排版由作者主导并结合 AI 编程助手协作完成。
 
 ---

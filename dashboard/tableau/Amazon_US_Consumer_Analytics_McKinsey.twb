@@ -1,0 +1,2417 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build='2025.1.0 (20251.25.0313.2002)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='01_KPI总览' inline='true' name='ds_kpi' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t01_kpi_summary' name='hyper.ds_kpi'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t01_kpi_summary.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_kpi' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='integer' name='[KPI_Order]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[KPI_Name]' role='dimension' type='nominal' />
+      <column datatype='real' name='[KPI_Value]' role='measure' type='quantitative' />
+      <column datatype='string' name='[KPI_Text]' role='dimension' type='nominal' />
+      <column datatype='string' name='[KPI_Sub]' role='dimension' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='02_月度名义vs实际趋势' inline='true' name='ds_mon' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t02_monthly_trend_long' name='hyper.ds_mon'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t02_monthly_trend_long.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_mon' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='date' name='[Month_Date]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[year_month]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[year]' role='dimension' type='ordinal' />
+      <column datatype='integer' name='[month]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[covid_period]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[active_buyers]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Series]' role='dimension' type='nominal' />
+      <column datatype='real' default-format='$#,##0' name='[Spend_USD]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='03_季度堆叠面积' inline='true' name='ds_qtr' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t03_quarterly_stacked' name='hyper.ds_qtr'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t03_quarterly_stacked.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_qtr' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='date' name='[Quarter_Date]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[year_quarter]' role='dimension' type='nominal' />
+      <column datatype='real' name='[census_ecom_index_2018q1]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Buyer_Group]' role='dimension' type='nominal' />
+      <column datatype='real' default-format='$#,##0' name='[Spend_USD]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='04_LMDI增长拆解' inline='true' name='ds_lmdi' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t04_lmdi_drivers' name='hyper.ds_lmdi'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t04_lmdi_drivers.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_lmdi' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[Period]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Driver]' role='dimension' type='nominal' />
+      <column datatype='real' default-format='+$#,##0;-$#,##0;$0' name='[Contribution_USD]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Direction]' role='dimension' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='05_月度季节性对比' inline='true' name='ds_sea' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t05_seasonality_long' name='hyper.ds_sea'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t05_seasonality_long.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_sea' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='integer' name='[month]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[Era]' role='dimension' type='nominal' />
+      <column datatype='real' default-format='0.0' name='[Seasonality_Index]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Month_Label]' role='dimension' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='06_全美各州地理分布' inline='true' name='ds_geo' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t06_us_states_geo' name='hyper.ds_geo'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t06_us_states_geo.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_geo' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[Country]' role='dimension' semantic-role='[Country].[Name]' type='nominal' />
+      <column datatype='string' name='[state_code]' role='dimension' type='nominal' />
+      <column datatype='string' name='[state_name]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column datatype='string' name='[census_region]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[active_buyers]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='$#,##0' name='[sample_spend_usd]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='$#,##0' name='[Spend_Per_Buyer]' role='measure' type='quantitative' />
+      <column datatype='real' name='[sample_buyer_share_pct]' role='measure' type='quantitative' />
+      <column datatype='real' name='[us_adult_pop_share_pct]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='06B_Top15州消费排行' inline='true' name='ds_top15' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t06b_top15_states' name='hyper.ds_top15'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t06b_top15_states.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_top15' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[Rank_State]' role='dimension' type='nominal' />
+      <column datatype='string' name='[state_code]' role='dimension' type='nominal' />
+      <column datatype='string' name='[census_region]' role='dimension' type='nominal' />
+      <column datatype='real' default-format='$#,##0' name='[sample_spend_usd]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[active_buyers]' role='measure' type='quantitative' />
+      <column datatype='real' name='[Spend_Per_Buyer]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='07_RFM客群结构' inline='true' name='ds_rfm' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t07_rfm_2022' name='hyper.ds_rfm'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t07_rfm_2022.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_rfm' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[window_label]' role='dimension' type='nominal' />
+      <column datatype='string' name='[rfm_segment]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[buyers]' role='measure' type='quantitative' />
+      <column datatype='real' name='[buyer_share_pct]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='$#,##0' name='[total_spend_usd]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='0.0"%"' name='[spend_share_pct]' role='measure' type='quantitative' />
+      <column datatype='real' name='[median_recency_days]' role='measure' type='quantitative' />
+      <column datatype='real' name='[median_active_days]' role='measure' type='quantitative' />
+      <column datatype='real' name='[median_monetary_usd]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='08_买家支出直方图' inline='true' name='ds_hist' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t08_hist_buyer_spend' name='hyper.ds_hist'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t08_hist_buyer_spend.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_hist' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='integer' name='[bin_500]' role='dimension' type='ordinal' />
+      <column datatype='integer' default-format='#,##0' name='[buyer_count]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Bin_Label]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Bin_Order]' role='dimension' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='09_年龄收入交叉热力图' inline='true' name='ds_hm_ai' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t09_heatmap_age_income' name='hyper.ds_hm_ai'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t09_heatmap_age_income.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_hm_ai' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[age_group]' role='dimension' type='nominal' />
+      <column datatype='string' name='[income_tier]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[buyers]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='$#,##0' name='[mean_spend_5yr]' role='measure' type='quantitative' />
+      <column datatype='real' name='[median_spend_5yr]' role='measure' type='quantitative' />
+      <column datatype='real' name='[total_spend_5yr]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Age_CN]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Income_CN]' role='dimension' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='10_Cohort留存热力图' inline='true' name='ds_coh' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t10_cohort_heatmap' name='hyper.ds_coh'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t10_cohort_heatmap.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_coh' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[cohort_month]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[cohort_buyers]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[month_offset]' role='dimension' type='ordinal' />
+      <column datatype='boolean' name='[is_right_censored]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[retained_buyers]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='0.0"%"' name='[retention_rate_pct]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Offset_Label]' role='dimension' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='11_Top10品类凹凸排名' inline='true' name='ds_bump' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t11_category_bump_ranks' name='hyper.ds_bump'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t11_category_bump_ranks.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_bump' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='integer' name='[year]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[clean_category]' role='dimension' type='nominal' />
+      <column datatype='real' name='[spend_usd]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='"#"0' name='[annual_rank]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Category_Clean]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[Year_Str]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='12_家居收纳候选气泡' inline='true' name='ds_bub' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t12_candidates_bubble' name='hyper.ds_bub'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t12_candidates_bubble.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_bub' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[candidate_id]' role='dimension' type='nominal' />
+      <column datatype='string' name='[name_zh]' role='dimension' type='nominal' />
+      <column datatype='string' name='[name_en]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[purchase_lines]' role='measure' type='quantitative' />
+      <column datatype='real' name='[total_units]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='$#,##0' name='[sample_spend_usd]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[active_buyers]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[distinct_asins]' role='measure' type='quantitative' />
+      <column datatype='real' name='[weighted_asp]' role='measure' type='quantitative' />
+      <column datatype='real' name='[median_unit_price]' role='measure' type='quantitative' />
+      <column datatype='real' name='[p25_price]' role='measure' type='quantitative' />
+      <column datatype='real' name='[p75_price]' role='measure' type='quantitative' />
+      <column datatype='real' name='[spend_2018_2019]' role='measure' type='quantitative' />
+      <column datatype='real' name='[spend_2021_2022]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='+0.0"%"' name='[growth_2122_vs_1819_pct]' role='measure' type='quantitative' />
+      <column datatype='real' name='[monthly_spend_cv]' role='measure' type='quantitative' />
+      <column datatype='real' name='[top10_asin_spend_share_pct]' role='measure' type='quantitative' />
+      <column datatype='boolean' name='[meets_sample_gate]' role='dimension' type='nominal' />
+      <column datatype='real' name='[score_demand_scale]' role='measure' type='quantitative' />
+      <column datatype='real' name='[score_buyer_reach]' role='measure' type='quantitative' />
+      <column datatype='real' name='[score_hist_trend]' role='measure' type='quantitative' />
+      <column datatype='real' name='[score_stability]' role='measure' type='quantitative' />
+      <column datatype='real' name='[stage1_base_score]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[stage1_base_rank]' role='measure' type='quantitative' />
+      <column datatype='real' name='[stage1_equal_score]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[stage1_equal_rank]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[rank_min_perturbed]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[rank_max_perturbed]' role='measure' type='quantitative' />
+      <column datatype='string' name='[stage2_live_market_status]' role='dimension' type='nominal' />
+      <column datatype='string' name='[stage2_review_nlp_status]' role='dimension' type='nominal' />
+      <column datatype='string' name='[evidence_tag]' role='dimension' type='nominal' />
+      <column datatype='real' default-format='0.00' name='[Stability_Index]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Candidate_Short]' role='dimension' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='13_三情景月经营利润' inline='true' name='ds_scen' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t13_economics_scenarios' name='hyper.ds_scen'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t13_economics_scenarios.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_scen' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[candidate_id]' role='dimension' type='nominal' />
+      <column datatype='string' name='[name_zh]' role='dimension' type='nominal' />
+      <column datatype='string' name='[name_en]' role='dimension' type='nominal' />
+      <column datatype='string' name='[size_tier]' role='dimension' type='nominal' />
+      <column datatype='string' name='[hts_reference]' role='dimension' type='nominal' />
+      <column datatype='string' name='[scenario]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[moq_units]' role='measure' type='quantitative' />
+      <column datatype='real' name='[peak_working_capital_usd]' role='measure' type='quantitative' />
+      <column datatype='boolean' name='[passes_cm_gate_18pct]' role='dimension' type='nominal' />
+      <column datatype='boolean' name='[passes_budget_gate_12k]' role='dimension' type='nominal' />
+      <column datatype='string' name='[evidence_tag]' role='dimension' type='nominal' />
+      <column datatype='real' name='[price_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[fx_cny_per_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[cogs_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pkg_qc_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[freight_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[customs_tariff_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[landed_unit_cost_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[expected_net_rev_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[kept_landed_cost_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[expected_referral_fee_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[fba_total_fee_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[storage_inbound_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[ad_spend_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[return_loss_and_proc_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[fx_payout_fee_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[total_var_cost_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[unit_contribution_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[contribution_margin_pct]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[monthly_units]' role='measure' type='quantitative' />
+      <column datatype='real' name='[monthly_net_rev_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[monthly_contribution_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[monthly_fixed_usd]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='$#,##0' name='[monthly_operating_profit_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[operating_margin_pct]' role='measure' type='quantitative' />
+      <column datatype='string' name='[breakeven_units]' role='dimension' type='nominal' />
+      <column datatype='real' name='[max_allowable_tacos]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Candidate_Short]' role='dimension' type='nominal' />
+      <column datatype='real' name='[Contribution_Margin_100]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Scenario_CN]' role='dimension' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='14_13周营运资金轨迹' inline='true' name='ds_cf' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t14_cashflow_13w' name='hyper.ds_cf'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t14_cashflow_13w.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_cf' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[candidate_id]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[week]' role='dimension' type='ordinal' />
+      <column datatype='real' name='[units_sold]' role='measure' type='quantitative' />
+      <column datatype='real' name='[cash_in_amazon_payout_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[cash_out_inventory_freight_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[cash_out_fixed_ops_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[net_weekly_cashflow_usd]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='$#,##0' name='[cumulative_cash_usd]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Candidate_Short]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Week_Label]' role='dimension' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='15_C3二维敏感性矩阵' inline='true' name='ds_sens' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t15_sensitivity_price_cogs' name='hyper.ds_sens'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t15_sensitivity_price_cogs.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_sens' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[grid]' role='dimension' type='nominal' />
+      <column datatype='string' name='[candidate_id]' role='dimension' type='nominal' />
+      <column datatype='real' name='[row_param]' role='measure' type='quantitative' />
+      <column datatype='real' name='[col_param]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='$#,##0.00' name='[unit_contribution_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[contribution_margin_pct]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Price_Label]' role='dimension' type='nominal' />
+      <column datatype='string' name='[COGS_Label]' role='dimension' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='16_五候选综合财务评分表' inline='true' name='ds_score' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='t16_decision_scorecard' name='hyper.ds_score'>
+            <connection authentication='auth-none' class='hyper' dbname='extracts/t16_decision_scorecard.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' username='tableau_internal_user' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.ds_score' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[Candidate_Rank]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Metric_Name]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Display_Text]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Pass_Flag]' role='dimension' type='nominal' />
+      <column datatype='real' name='[Sort_Value]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='W01_核心KPI总览'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>核心经营指标总览 (2018–2022 Open E-commerce 1.0)</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>1,810,793 条有效购买记录 ｜ 5,026 名美国活跃买家 ｜ 名义美元口径</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='01_KPI总览' name='ds_kpi' />
+          </datasources>
+          <datasource-dependencies datasource='ds_kpi'>
+            <column datatype='string' name='[KPI_Name]' role='dimension' type='nominal' />
+            <column datatype='string' name='[KPI_Text]' role='dimension' type='nominal' />
+            <column datatype='string' name='[KPI_Sub]' role='dimension' type='nominal' />
+            <column-instance column='[KPI_Name]' derivation='None' name='[none:KPI_Name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[KPI_Text]' derivation='None' name='[none:KPI_Text:nk]' pivot='key' type='nominal' />
+            <column-instance column='[KPI_Sub]' derivation='None' name='[none:KPI_Sub:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='cell'>
+            <format attr='font-size' value='18' />
+            <format attr='color' value='#153ded' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[ds_kpi].[none:KPI_Text:nk]' />
+              <text column='[ds_kpi].[none:KPI_Sub:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols>[ds_kpi].[none:KPI_Name:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W02_月度名义vs实际趋势'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 1｜2018–2022 月度支出：名义美元 vs BLS CPI 实际购买力</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>2022 年名义仅降 3.5%，扣除通胀后实际购买力收缩 10.7%</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='02_月度名义vs实际趋势' name='ds_mon' />
+          </datasources>
+          <datasource-dependencies datasource='ds_mon'>
+            <column datatype='string' name='[year_month]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Series]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Spend_USD]' role='measure' type='quantitative' />
+            <column-instance column='[year_month]' derivation='None' name='[none:year_month:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Series]' derivation='None' name='[none:Series:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Spend_USD]' derivation='Sum' name='[sum:Spend_USD:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_mon].[none:Series:nk]' type='palette'>
+              <map to='#051c2c'><bucket>&quot;1. 名义样本支出 (Nominal USD)&quot;</bucket></map>
+              <map to='#00a8ed'><bucket>&quot;2. BLS CPI 实际支出 (2018 USD)&quot;</bucket></map>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[ds_mon].[none:Series:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_mon].[sum:Spend_USD:qk]</rows>
+        <cols>[ds_mon].[none:year_month:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W03_季度堆叠面积结构'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 2｜季度支出堆叠面积（5 年平衡面板贡献超 90%）</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>3,962 名五年固定活跃买家构成消费绝对底盘，排除样本漂移假增长</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='03_季度堆叠面积' name='ds_qtr' />
+          </datasources>
+          <datasource-dependencies datasource='ds_qtr'>
+            <column datatype='string' name='[year_quarter]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Buyer_Group]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Spend_USD]' role='measure' type='quantitative' />
+            <column-instance column='[year_quarter]' derivation='None' name='[none:year_quarter:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Buyer_Group]' derivation='None' name='[none:Buyer_Group:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Spend_USD]' derivation='Sum' name='[sum:Spend_USD:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_qtr].[none:Buyer_Group:nk]' type='palette'>
+              <map to='#051c2c'><bucket>&quot;1. 5年平衡面板固定买家 (n=3,962)&quot;</bucket></map>
+              <map to='#00a8ed'><bucket>&quot;2. 非平衡面板增量买家 (n=1,064)&quot;</bucket></map>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Area' />
+            <encodings>
+              <color column='[ds_qtr].[none:Buyer_Group:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_qtr].[sum:Spend_USD:qk]</rows>
+        <cols>[ds_qtr].[none:year_quarter:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W04_LMDI增长驱动拆解'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 3｜年度增长 LMDI 精确拆解（2022 频次收缩拖累 -$629K）</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>精确乘法恒等式 S = U × (L/U) × (S/L)，残差 = $0.00</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='04_LMDI增长拆解' name='ds_lmdi' />
+          </datasources>
+          <datasource-dependencies datasource='ds_lmdi'>
+            <column datatype='string' name='[Period]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Driver]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Direction]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Contribution_USD]' role='measure' type='quantitative' />
+            <column-instance column='[Period]' derivation='None' name='[none:Period:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Driver]' derivation='None' name='[none:Driver:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Direction]' derivation='None' name='[none:Direction:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Contribution_USD]' derivation='Sum' name='[sum:Contribution_USD:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_lmdi].[none:Direction:nk]' type='palette'>
+              <map to='#153ded'><bucket>&quot;正向拉动&quot;</bucket></map>
+              <map to='#ee884c'><bucket>&quot;负向拖累&quot;</bucket></map>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[ds_lmdi].[none:Direction:nk]' />
+              <text column='[ds_lmdi].[sum:Contribution_USD:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_lmdi].[sum:Contribution_USD:qk]</rows>
+        <cols>([ds_lmdi].[none:Period:nk] / [ds_lmdi].[none:Driver:nk])</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W05_疫情前后季节性对比'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 4｜月度季节性指数：疫情前 vs 后疫情（7月与Q4双峰）</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>各年度月均标准化=100；1-2月淡季适合家居收纳新品冷启动测款</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='05_月度季节性对比' name='ds_sea' />
+          </datasources>
+          <datasource-dependencies datasource='ds_sea'>
+            <column datatype='string' name='[Month_Label]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Era]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Seasonality_Index]' role='measure' type='quantitative' />
+            <column-instance column='[Month_Label]' derivation='None' name='[none:Month_Label:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Era]' derivation='None' name='[none:Era:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Seasonality_Index]' derivation='Avg' name='[avg:Seasonality_Index:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_sea].[none:Era:nk]' type='palette'>
+              <map to='#6395a5'><bucket>&quot;1. 疫情前 Pre-COVID (2018-19)&quot;</bucket></map>
+              <map to='#153ded'><bucket>&quot;2. 后疫情 Post-COVID (2021-22)&quot;</bucket></map>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[ds_sea].[none:Era:nk]' />
+              <text column='[ds_sea].[avg:Seasonality_Index:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_sea].[avg:Seasonality_Index:qk]</rows>
+        <cols>[ds_sea].[none:Month_Label:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W06_全美各州地理热力地图'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 5A｜全美 50 州样本消费地理填色地图 (Choropleth Map)</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>深蓝高消费带集中在加州 CA、德州 TX、佛州 FL 与纽约州 NY</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='06_全美各州地理分布' name='ds_geo' />
+          </datasources>
+          <datasource-dependencies datasource='ds_geo'>
+            <column datatype='string' name='[Country]' role='dimension' type='nominal' />
+            <column datatype='string' name='[state_name]' role='dimension' type='nominal' />
+            <column datatype='string' name='[state_code]' role='dimension' type='nominal' />
+            <column datatype='real' name='[sample_spend_usd]' role='measure' type='quantitative' />
+            <column-instance column='[Country]' derivation='None' name='[none:Country:nk]' pivot='key' type='nominal' />
+            <column-instance column='[state_name]' derivation='None' name='[none:state_name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[state_code]' derivation='None' name='[none:state_code:nk]' pivot='key' type='nominal' />
+            <column-instance column='[sample_spend_usd]' derivation='Sum' name='[sum:sample_spend_usd:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_geo].[sum:sample_spend_usd:qk]' palette='blue_10_0' type='interpolated' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Multipolygon' />
+            <encodings>
+              <lod column='[ds_geo].[none:Country:nk]' />
+              <lod column='[ds_geo].[none:state_name:nk]' />
+              <color column='[ds_geo].[sum:sample_spend_usd:qk]' />
+              <text column='[ds_geo].[none:state_code:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_geo].[avg:Latitude (generated):qk]</rows>
+        <cols>[ds_geo].[avg:Longitude (generated):qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W07_Top15州域消费排行'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 5B｜全美 Top 15 州样本支出与四大 Census 区域对比</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>颜色区分四大 Census 区域（CA/TX/FL/NY/PA 居前，贴合全美人口）</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='06B_Top15州消费排行' name='ds_top15' />
+          </datasources>
+          <datasource-dependencies datasource='ds_top15'>
+            <column datatype='string' name='[Rank_State]' role='dimension' type='nominal' />
+            <column datatype='string' name='[census_region]' role='dimension' type='nominal' />
+            <column datatype='real' name='[sample_spend_usd]' role='measure' type='quantitative' />
+            <column-instance column='[Rank_State]' derivation='None' name='[none:Rank_State:nk]' pivot='key' type='nominal' />
+            <column-instance column='[census_region]' derivation='None' name='[none:census_region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[sample_spend_usd]' derivation='Sum' name='[sum:sample_spend_usd:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_top15].[none:census_region:nk]' type='palette'>
+              <map to='#051c2c'><bucket>&quot;South&quot;</bucket></map>
+              <map to='#153ded'><bucket>&quot;West&quot;</bucket></map>
+              <map to='#00a8ed'><bucket>&quot;Northeast&quot;</bucket></map>
+              <map to='#6395a5'><bucket>&quot;Midwest&quot;</bucket></map>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[ds_top15].[none:census_region:nk]' />
+              <text column='[ds_top15].[sum:sample_spend_usd:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_top15].[none:Rank_State:nk]</rows>
+        <cols>[ds_top15].[sum:sample_spend_usd:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W08_RFM客群支出占比饼图'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 6｜2022 RFM 客群支出贡献占比饼图</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>仅占 20.5% 的 High-Value Core 买家贡献 46.5% 年度总支出</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='07_RFM客群结构' name='ds_rfm' />
+          </datasources>
+          <datasource-dependencies datasource='ds_rfm'>
+            <column datatype='string' name='[rfm_segment]' role='dimension' type='nominal' />
+            <column datatype='real' name='[total_spend_usd]' role='measure' type='quantitative' />
+            <column datatype='real' name='[spend_share_pct]' role='measure' type='quantitative' />
+            <column-instance column='[rfm_segment]' derivation='None' name='[none:rfm_segment:nk]' pivot='key' type='nominal' />
+            <column-instance column='[total_spend_usd]' derivation='Sum' name='[sum:total_spend_usd:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[spend_share_pct]' derivation='Sum' name='[sum:spend_share_pct:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_rfm].[none:rfm_segment:nk]' type='palette'>
+              <map to='#051c2c'><bucket>&quot;High-Value Core&quot;</bucket></map>
+              <map to='#153ded'><bucket>&quot;High-Spend Cooling&quot;</bucket></map>
+              <map to='#00a8ed'><bucket>&quot;Active Loyal&quot;</bucket></map>
+              <map to='#3abcf0'><bucket>&quot;Moderate Activity&quot;</bucket></map>
+              <map to='#6395a5'><bucket>&quot;Recent Light&quot;</bucket></map>
+              <map to='#cbd5e1'><bucket>&quot;Low-Activity / Dormant-in-Sample&quot;</bucket></map>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Pie' />
+            <encodings>
+              <color column='[ds_rfm].[none:rfm_segment:nk]' />
+              <wedge-size column='[ds_rfm].[sum:total_spend_usd:qk]' />
+              <text column='[ds_rfm].[none:rfm_segment:nk]' />
+              <text column='[ds_rfm].[sum:spend_share_pct:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name='W09_买家年度支出直方图'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 7｜2022 买家年度支出直方分布（中位 $1,344 vs 均值 $2,204）</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>右偏长尾分布（$500 宽分箱，&gt;$8,000 归入右尾）</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='08_买家支出直方图' name='ds_hist' />
+          </datasources>
+          <datasource-dependencies datasource='ds_hist'>
+            <column datatype='string' name='[Bin_Order]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[buyer_count]' role='measure' type='quantitative' />
+            <column-instance column='[Bin_Order]' derivation='None' name='[none:Bin_Order:nk]' pivot='key' type='nominal' />
+            <column-instance column='[buyer_count]' derivation='Sum' name='[sum:buyer_count:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <format attr='mark-color' value='#00a8ed' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <text column='[ds_hist].[sum:buyer_count:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_hist].[sum:buyer_count:qk]</rows>
+        <cols>[ds_hist].[none:Bin_Order:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W10_年龄收入交叉热力图'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 8A｜年龄 × 家庭收入 5 年人均支出热力矩阵（n≥30）</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>35–54 岁高收入家庭人均 5 年支出超 $15,000，居全场峰值</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='09_年龄收入交叉热力图' name='ds_hm_ai' />
+          </datasources>
+          <datasource-dependencies datasource='ds_hm_ai'>
+            <column datatype='string' name='[Age_CN]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Income_CN]' role='dimension' type='nominal' />
+            <column datatype='real' name='[mean_spend_5yr]' role='measure' type='quantitative' />
+            <column-instance column='[Age_CN]' derivation='None' name='[none:Age_CN:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Income_CN]' derivation='None' name='[none:Income_CN:nk]' pivot='key' type='nominal' />
+            <column-instance column='[mean_spend_5yr]' derivation='Avg' name='[avg:mean_spend_5yr:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_hm_ai].[avg:mean_spend_5yr:qk]' palette='blue_10_0' type='interpolated' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Square' />
+            <encodings>
+              <color column='[ds_hm_ai].[avg:mean_spend_5yr:qk]' />
+              <text column='[ds_hm_ai].[avg:mean_spend_5yr:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_hm_ai].[none:Age_CN:nk]</rows>
+        <cols>[ds_hm_ai].[none:Income_CN:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W11_Cohort留存热力图'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 8B｜首次观察月份 Cohort 留存热力矩阵（M+0 至 M+12）</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>2018-01 首批大队列（n=2,632）M+12 样本内再次出现率稳居 79%</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='10_Cohort留存热力图' name='ds_coh' />
+          </datasources>
+          <datasource-dependencies datasource='ds_coh'>
+            <column datatype='string' name='[cohort_month]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Offset_Label]' role='dimension' type='nominal' />
+            <column datatype='real' name='[retention_rate_pct]' role='measure' type='quantitative' />
+            <column-instance column='[cohort_month]' derivation='None' name='[none:cohort_month:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Offset_Label]' derivation='None' name='[none:Offset_Label:nk]' pivot='key' type='nominal' />
+            <column-instance column='[retention_rate_pct]' derivation='Avg' name='[avg:retention_rate_pct:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='11' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_coh].[avg:retention_rate_pct:qk]' palette='blue_teal_10_0' type='interpolated' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Square' />
+            <encodings>
+              <color column='[ds_coh].[avg:retention_rate_pct:qk]' />
+              <text column='[ds_coh].[avg:retention_rate_pct:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_coh].[none:cohort_month:nk]</rows>
+        <cols>[ds_coh].[none:Offset_Label:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W12_Top10品类凹凸排名图'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 9｜Top 10 已知品类五年位次凹凸排名图 (2018–2022)</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>纵轴排名由上至下（#1 在顶），居家与日常高频品类稳步领跑</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='11_Top10品类凹凸排名' name='ds_bump' />
+          </datasources>
+          <datasource-dependencies datasource='ds_bump'>
+            <column datatype='string' name='[Year_Str]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Category_Clean]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[annual_rank]' role='measure' type='quantitative' />
+            <column-instance column='[Year_Str]' derivation='None' name='[none:Year_Str:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Category_Clean]' derivation='None' name='[none:Category_Clean:nk]' pivot='key' type='nominal' />
+            <column-instance column='[annual_rank]' derivation='Avg' name='[avg:annual_rank:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[ds_bump].[avg:annual_rank:qk]' field-type='quantitative' reverse='true' scope='rows' type='space' />
+          </style-rule>
+
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[ds_bump].[none:Category_Clean:nk]' />
+              <text column='[ds_bump].[none:Category_Clean:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_bump].[avg:annual_rank:qk]</rows>
+        <cols>[ds_bump].[none:Year_Str:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W13_家居收纳候选气泡四象限'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 10｜家居收纳 5 候选战略气泡图（稳定度 × 增速 × 规模）</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>气泡大小=历史总支出：C3 抽屉收纳盒规模 ($102K) 与增速 (+190%) 双冠</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='12_家居收纳候选气泡' name='ds_bub' />
+          </datasources>
+          <datasource-dependencies datasource='ds_bub'>
+            <column datatype='string' name='[Candidate_Short]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Stability_Index]' role='measure' type='quantitative' />
+            <column datatype='real' name='[growth_2122_vs_1819_pct]' role='measure' type='quantitative' />
+            <column datatype='real' name='[sample_spend_usd]' role='measure' type='quantitative' />
+            <column-instance column='[Candidate_Short]' derivation='None' name='[none:Candidate_Short:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Stability_Index]' derivation='Avg' name='[avg:Stability_Index:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[growth_2122_vs_1819_pct]' derivation='Avg' name='[avg:growth_2122_vs_1819_pct:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[sample_spend_usd]' derivation='Sum' name='[sum:sample_spend_usd:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_bub].[none:Candidate_Short:nk]' type='palette'>
+              <map to='#153ded'><bucket>&quot;C3 抽屉收纳盒&quot;</bucket></map>
+              <map to='#00a8ed'><bucket>&quot;C1 可折叠收纳袋&quot;</bucket></map>
+              <map to='#3abcf0'><bucket>&quot;C2 不锈钢挂钩&quot;</bucket></map>
+              <map to='#6395a5'><bucket>&quot;C4 防滑衣架&quot;</bucket></map>
+              <map to='#ee884c'><bucket>&quot;C5 厨房密封罐&quot;</bucket></map>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <color column='[ds_bub].[none:Candidate_Short:nk]' />
+              <size column='[ds_bub].[sum:sample_spend_usd:qk]' />
+              <text column='[ds_bub].[none:Candidate_Short:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_bub].[avg:growth_2122_vs_1819_pct:qk]</rows>
+        <cols>[ds_bub].[avg:Stability_Index:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W14_三情景月经营利润对比'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 11｜五候选乐观 / 基准 / 悲观三情景月度经营利润 (USD)</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>P75 多件套装下 C3/C1/C2 悲观情景仍守盈亏平衡，C4/C5 受抛重压制亏损</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='13_三情景月经营利润' name='ds_scen' />
+          </datasources>
+          <datasource-dependencies datasource='ds_scen'>
+            <column datatype='string' name='[Candidate_Short]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Scenario_CN]' role='dimension' type='nominal' />
+            <column datatype='real' name='[monthly_operating_profit_usd]' role='measure' type='quantitative' />
+            <column-instance column='[Candidate_Short]' derivation='None' name='[none:Candidate_Short:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Scenario_CN]' derivation='None' name='[none:Scenario_CN:nk]' pivot='key' type='nominal' />
+            <column-instance column='[monthly_operating_profit_usd]' derivation='Sum' name='[sum:monthly_operating_profit_usd:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_scen].[none:Scenario_CN:nk]' type='palette'>
+              <map to='#00a8ed'><bucket>&quot;1. 乐观&quot;</bucket></map>
+              <map to='#051c2c'><bucket>&quot;2. 基准&quot;</bucket></map>
+              <map to='#ee884c'><bucket>&quot;3. 悲观&quot;</bucket></map>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[ds_scen].[none:Scenario_CN:nk]' />
+              <text column='[ds_scen].[sum:monthly_operating_profit_usd:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_scen].[sum:monthly_operating_profit_usd:qk]</rows>
+        <cols>([ds_scen].[none:Candidate_Short:nk] / [ds_scen].[none:Scenario_CN:nk])</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W15_13周营运资金轨迹'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 12｜试销期 13 周累积现金流与第 9 周资金峰值 (USD)</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>C3 ($3,885) / C1 ($3,422) / C2 ($2,998) 远低于 $12,000 预算红线</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='14_13周营运资金轨迹' name='ds_cf' />
+          </datasources>
+          <datasource-dependencies datasource='ds_cf'>
+            <column datatype='string' name='[Week_Label]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Candidate_Short]' role='dimension' type='nominal' />
+            <column datatype='real' name='[cumulative_cash_usd]' role='measure' type='quantitative' />
+            <column-instance column='[Week_Label]' derivation='None' name='[none:Week_Label:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Candidate_Short]' derivation='None' name='[none:Candidate_Short:nk]' pivot='key' type='nominal' />
+            <column-instance column='[cumulative_cash_usd]' derivation='Sum' name='[sum:cumulative_cash_usd:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='12' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_cf].[none:Candidate_Short:nk]' type='palette'>
+              <map to='#051c2c'><bucket>&quot;C3 抽屉收纳盒&quot;</bucket></map>
+              <map to='#00a8ed'><bucket>&quot;C1 可折叠收纳袋&quot;</bucket></map>
+              <map to='#153ded'><bucket>&quot;C2 不锈钢挂钩&quot;</bucket></map>
+              <map to='#6395a5'><bucket>&quot;C4 防滑衣架&quot;</bucket></map>
+              <map to='#ee884c'><bucket>&quot;C5 厨房密封罐&quot;</bucket></map>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[ds_cf].[none:Candidate_Short:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_cf].[sum:cumulative_cash_usd:qk]</rows>
+        <cols>[ds_cf].[none:Week_Label:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W16_C3二维敏感性热力矩阵'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 13｜C3 售价 (USD) × 采购成本 (CNY) → 单件边际贡献热力矩阵</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>基准点 ($29.99 × ¥27) 单件贡献 $5.14；售价降 $2 弹性远高于采购波动</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='15_C3二维敏感性矩阵' name='ds_sens' />
+          </datasources>
+          <datasource-dependencies datasource='ds_sens'>
+            <column datatype='string' name='[Price_Label]' role='dimension' type='nominal' />
+            <column datatype='string' name='[COGS_Label]' role='dimension' type='nominal' />
+            <column datatype='real' name='[unit_contribution_usd]' role='measure' type='quantitative' />
+            <column-instance column='[Price_Label]' derivation='None' name='[none:Price_Label:nk]' pivot='key' type='nominal' />
+            <column-instance column='[COGS_Label]' derivation='None' name='[none:COGS_Label:nk]' pivot='key' type='nominal' />
+            <column-instance column='[unit_contribution_usd]' derivation='Avg' name='[avg:unit_contribution_usd:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_sens].[avg:unit_contribution_usd:qk]' palette='blue_teal_10_0' type='interpolated' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Square' />
+            <encodings>
+              <color column='[ds_sens].[avg:unit_contribution_usd:qk]' />
+              <text column='[ds_sens].[avg:unit_contribution_usd:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_sens].[none:Price_Label:nk]</rows>
+        <cols>[ds_sens].[none:COGS_Label:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='W17_五候选综合财务评分表'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='15'>Exhibit 14｜五候选综合选品与财务抗压决策评分表 (Go / No-Go)</run>
+            <run>&#10;</run>
+            <run fontcolor='#475569' fontname='Microsoft YaHei' fontsize='10'>综合需求规模、增速、基准利润、悲观盈亏平衡与 13 周资金峰值的量化决策总表</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='16_五候选综合财务评分表' name='ds_score' />
+          </datasources>
+          <datasource-dependencies datasource='ds_score'>
+            <column datatype='string' name='[Candidate_Rank]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Metric_Name]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Display_Text]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Pass_Flag]' role='dimension' type='nominal' />
+            <column-instance column='[Candidate_Rank]' derivation='None' name='[none:Candidate_Rank:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Metric_Name]' derivation='None' name='[none:Metric_Name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Display_Text]' derivation='None' name='[none:Display_Text:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Pass_Flag]' derivation='None' name='[none:Pass_Flag:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+            <format attr='color' value='#051c2c' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Microsoft YaHei' />
+            <format attr='font-size' value='13' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-color' value='#e2e8f0' />
+          </style-rule>
+
+          <style-rule element='mark'>
+            <encoding attr='color' field='[ds_score].[none:Pass_Flag:nk]' type='palette'>
+              <map to='#051c2c'><bucket>&quot;达标 GO&quot;</bucket></map>
+              <map to='#ee884c'><bucket>&quot;淘汰 NO-GO&quot;</bucket></map>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[ds_score].[none:Display_Text:nk]' />
+              <color column='[ds_score].[none:Pass_Flag:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+
+            </style>
+          </pane>
+        </panes>
+        <rows>[ds_score].[none:Candidate_Rank:nk]</rows>
+        <cols>[ds_score].[none:Metric_Name:nk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='D01_宏观消费与增长总览'>
+      <style>
+        <style-rule element='dash-title'>
+          <format attr='font-family' value='Microsoft YaHei' />
+          <format attr='font-size' value='20' />
+          <format attr='font-weight' value='bold' />
+          <format attr='color' value='#051c2c' />
+        </style-rule>
+      </style>
+      <size maxheight='960' maxwidth='1600' minheight='960' minwidth='1600' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='2' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone fixed-size='82' h='8600' id='3' is-fixed='true' type-v2='text' w='98400' x='800' y='1000'>
+              <formatted-text>
+                <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='20'>01 亚马逊美国站消费需求总览与 LMDI 增长拆解｜McKinsey Executive View</run>
+                <run>&#10;</run>
+                <run bold='true' fontcolor='#153ded' fontname='Microsoft YaHei' fontsize='11'>Open E-commerce 1.0 (2018–2022, n=1,810,793 行) ｜ 作者：陈凯迪（扬州大学金融专硕个人作品集）</run>
+              </formatted-text>
+            </zone>
+            <zone h='14500' id='10' name='W01_核心KPI总览' w='98400' x='800' y='9600' />
+            <zone h='38000' id='11' param='horz' type-v2='layout-flow' w='98400' x='800' y='24100'>
+              <zone h='38000' id='12' name='W02_月度名义vs实际趋势' w='56000' x='800' y='24100' />
+              <zone h='38000' id='13' name='W03_季度堆叠面积结构' w='42400' x='56800' y='24100' />
+            </zone>
+            <zone h='36900' id='14' param='horz' type-v2='layout-flow' w='98400' x='800' y='62100'>
+              <zone h='36900' id='15' name='W04_LMDI增长驱动拆解' w='56000' x='800' y='62100' />
+              <zone h='36900' id='16' name='W05_疫情前后季节性对比' w='42400' x='56800' y='62100' />
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name='D02_消费者画像与双热力矩阵'>
+      <style>
+        <style-rule element='dash-title'>
+          <format attr='font-family' value='Microsoft YaHei' />
+          <format attr='font-size' value='20' />
+          <format attr='font-weight' value='bold' />
+          <format attr='color' value='#051c2c' />
+        </style-rule>
+      </style>
+      <size maxheight='960' maxwidth='1600' minheight='960' minwidth='1600' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='2' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone fixed-size='82' h='8600' id='3' is-fixed='true' type-v2='text' w='98400' x='800' y='1000'>
+              <formatted-text>
+                <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='20'>02 消费者价值分层、支出直方分布与双热力矩阵</run>
+                <run>&#10;</run>
+                <run bold='true' fontcolor='#153ded' fontname='Microsoft YaHei' fontsize='11'>头部 20.5% 买家贡献 46.5% 支出 ｜ 35–54 岁高收入家庭人均消费超 $15K ｜ 首批队列 M+12 留存 79%</run>
+              </formatted-text>
+            </zone>
+            <zone h='44000' id='20' param='horz' type-v2='layout-flow' w='98400' x='800' y='9600'>
+              <zone h='44000' id='21' name='W08_RFM客群支出占比饼图' w='45000' x='800' y='9600' />
+              <zone h='44000' id='22' name='W09_买家年度支出直方图' w='53400' x='45800' y='9600' />
+            </zone>
+            <zone h='45400' id='23' param='horz' type-v2='layout-flow' w='98400' x='800' y='53600'>
+              <zone h='45400' id='24' name='W10_年龄收入交叉热力图' w='43000' x='800' y='53600' />
+              <zone h='45400' id='25' name='W11_Cohort留存热力图' w='55400' x='43800' y='53600' />
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name='D03_品类竞争与家居收纳选品'>
+      <style>
+        <style-rule element='dash-title'>
+          <format attr='font-family' value='Microsoft YaHei' />
+          <format attr='font-size' value='20' />
+          <format attr='font-weight' value='bold' />
+          <format attr='color' value='#051c2c' />
+        </style-rule>
+      </style>
+      <size maxheight='960' maxwidth='1600' minheight='960' minwidth='1600' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='2' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone fixed-size='82' h='8600' id='3' is-fixed='true' type-v2='text' w='98400' x='800' y='1000'>
+              <formatted-text>
+                <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='20'>03 全站品类位次凹凸演变与家居收纳候选气泡矩阵</run>
+                <run>&#10;</run>
+                <run bold='true' fontcolor='#153ded' fontname='Microsoft YaHei' fontsize='11'>家居收纳 68.3% 买家渗透率、+150% 增速胜出 ｜ C3 抽屉收纳盒以 $102K 规模与 +190% 增速双冠</run>
+              </formatted-text>
+            </zone>
+            <zone h='46000' id='30' name='W12_Top10品类凹凸排名图' w='98400' x='800' y='9600' />
+            <zone h='43400' id='31' name='W13_家居收纳候选气泡四象限' w='98400' x='800' y='55600' />
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name='D04_单品盈利与13周营运资金'>
+      <style>
+        <style-rule element='dash-title'>
+          <format attr='font-family' value='Microsoft YaHei' />
+          <format attr='font-size' value='20' />
+          <format attr='font-weight' value='bold' />
+          <format attr='color' value='#051c2c' />
+        </style-rule>
+      </style>
+      <size maxheight='960' maxwidth='1600' minheight='960' minwidth='1600' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='2' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone fixed-size='82' h='8600' id='3' is-fixed='true' type-v2='text' w='98400' x='800' y='1000'>
+              <formatted-text>
+                <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='20'>04 跨境单品三情景盈利、13 周资金峰值与二维敏感性抗压测试</run>
+                <run>&#10;</run>
+                <run bold='true' fontcolor='#153ded' fontname='Microsoft YaHei' fontsize='11'>情景假设（FX=6.66 / 关税 25% / Amazon 2026 FBA）：C3/C1/C2 过 18% 贡献率与 $12K 资金双红线</run>
+              </formatted-text>
+            </zone>
+            <zone h='45000' id='40' name='W14_三情景月经营利润对比' w='98400' x='800' y='9600' />
+            <zone h='44400' id='41' param='horz' type-v2='layout-flow' w='98400' x='800' y='54600'>
+              <zone h='44400' id='42' name='W15_13周营运资金轨迹' w='53000' x='800' y='54600' />
+              <zone h='44400' id='43' name='W16_C3二维敏感性热力矩阵' w='45400' x='53800' y='54600' />
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name='D05_全美区域分布与选品决策总表'>
+      <style>
+        <style-rule element='dash-title'>
+          <format attr='font-family' value='Microsoft YaHei' />
+          <format attr='font-size' value='20' />
+          <format attr='font-weight' value='bold' />
+          <format attr='color' value='#051c2c' />
+        </style-rule>
+      </style>
+      <size maxheight='960' maxwidth='1600' minheight='960' minwidth='1600' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='2' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone fixed-size='82' h='8600' id='3' is-fixed='true' type-v2='text' w='98400' x='800' y='1000'>
+              <formatted-text>
+                <run bold='true' fontcolor='#051c2c' fontname='Microsoft YaHei' fontsize='20'>05 全美 50 州消费分布与五候选综合财务评分总表</run>
+                <run>&#10;</run>
+                <run bold='true' fontcolor='#153ded' fontname='Microsoft YaHei' fontsize='11'>全美州域样本结构与 US Census 人口基本一致 ｜ 量化评分表锁定 C3 首推 / C1 次推 / C2 备选</run>
+              </formatted-text>
+            </zone>
+            <zone h='49000' id='50' param='horz' type-v2='layout-flow' w='98400' x='800' y='9600'>
+              <zone h='49000' id='51' name='W06_全美各州地理热力地图' w='52000' x='800' y='9600' />
+              <zone h='49000' id='52' name='W07_Top15州域消费排行' w='46400' x='52800' y='9600' />
+            </zone>
+            <zone h='40400' id='53' name='W17_五候选综合财务评分表' w='98400' x='800' y='58600' />
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='dashboard' maximized='true' name='D01_宏观消费与增长总览'>
+      <viewpoints>
+        <viewpoint name='W01_核心KPI总览'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='W02_月度名义vs实际趋势'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='W03_季度堆叠面积结构'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='W04_LMDI增长驱动拆解'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='W05_疫情前后季节性对比'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+    </window>
+    <window class='dashboard' name='D02_消费者画像与双热力矩阵'>
+      <viewpoints>
+        <viewpoint name='W08_RFM客群支出占比饼图'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='W09_买家年度支出直方图'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='W10_年龄收入交叉热力图'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='W11_Cohort留存热力图'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+    </window>
+    <window class='dashboard' name='D03_品类竞争与家居收纳选品'>
+      <viewpoints>
+        <viewpoint name='W12_Top10品类凹凸排名图'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='W13_家居收纳候选气泡四象限'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+    </window>
+    <window class='dashboard' name='D04_单品盈利与13周营运资金'>
+      <viewpoints>
+        <viewpoint name='W14_三情景月经营利润对比'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='W15_13周营运资金轨迹'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='W16_C3二维敏感性热力矩阵'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+    </window>
+    <window class='dashboard' name='D05_全美区域分布与选品决策总表'>
+      <viewpoints>
+        <viewpoint name='W06_全美各州地理热力地图'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='W07_Top15州域消费排行'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='W17_五候选综合财务评分表'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+    </window>
+    <window class='worksheet' name='W01_核心KPI总览'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W02_月度名义vs实际趋势'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W03_季度堆叠面积结构'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W04_LMDI增长驱动拆解'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W05_疫情前后季节性对比'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W06_全美各州地理热力地图'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W07_Top15州域消费排行'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W08_RFM客群支出占比饼图'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W09_买家年度支出直方图'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W10_年龄收入交叉热力图'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W11_Cohort留存热力图'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W12_Top10品类凹凸排名图'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W13_家居收纳候选气泡四象限'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W14_三情景月经营利润对比'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W15_13周营运资金轨迹'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W16_C3二维敏感性热力矩阵'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='W17_五候选综合财务评分表'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+  </windows>
+</workbook>

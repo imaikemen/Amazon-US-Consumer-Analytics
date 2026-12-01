@@ -44,8 +44,8 @@ def should_include(rel_posix: str) -> bool:
         return False
     if rel_posix == ".env":
         return False
-    # Exclude individual rendered pdf page PNGs from public portfolio zip (keep charts & screenshots)
-    if rel_posix.startswith("assets/pdf_pages/"):
+    # Exclude individual rendered pdf page PNGs and loose duplicate hyper extracts (already embedded inside .twbx)
+    if rel_posix.startswith("assets/pdf_pages/") or rel_posix.startswith("dashboard/tableau/extracts/"):
         return False
     return True
 
@@ -73,7 +73,9 @@ def main() -> None:
     # Write deliverables_manifest.csv first for key deliverables
     key_deliverables = [
         ("reports/Amazon_US_Consumer_Analytics.pdf", "正式22页中文商业分析报告 (PDF)", "DELIVERED", "VERIFIED (22pp, YaHei embedded, 26 links)"),
+        ("reports/Amazon_US_Consumer_Analytics_Visual_Portfolio.pdf", "18页 A4 横版大字号麦肯锡图表与决策表独立视觉作品集 (PDF)", "DELIVERED", "VERIFIED (18pp Landscape 842x595pt, YaHei embedded)"),
         ("reports/Amazon_US_Consumer_Analytics.html", "PDF 报告可编辑 HTML 源文件", "DELIVERED", "VERIFIED"),
+        ("dashboard/tableau/Amazon_US_Consumer_Analytics_McKinsey.twbx", "Tableau Public 2025.1 麦肯锡交互打包工作簿（17原生.hyper / 17工作表 / 5宽屏仪表板）", "DELIVERED", "VERIFIED (Tableau Public 2025.1 1.16s zero-error load)"),
         ("models/Amazon_US_Product_Selection_Model.xlsx", "10表动态 Excel 选品盈利与13周资金模型", "DELIVERED", "VERIFIED (Excel 16.0 COM: 894 formulas, 0 errors, 5-input linked)"),
         ("dashboard/html/index.html", "5页离线交互 HTML 看板（本地 Plotly.js，零CDN）", "DELIVERED", "VERIFIED (Chrome desktop 1440px & mobile 430px)"),
         ("dashboard/powerbi/README.md", "Power BI 聚合集市、DAX 度量库与 M 脚本套件", "PARTIAL (No local PBI Desktop)", "VERIFIED (18 CSV marts + DAX + PQ ready)"),

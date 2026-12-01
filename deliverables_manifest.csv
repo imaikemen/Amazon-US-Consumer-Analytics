@@ -1,6 +1,8 @@
 ﻿relative_path,description,bytes,sha256,delivery_status,verification_status
 reports/Amazon_US_Consumer_Analytics.pdf,正式22页中文商业分析报告 (PDF),5986719,c315afd37575ea53cd0d37681405c225e1cbb6d12018fb81f68fd6c6af7f4c86,DELIVERED,"VERIFIED (22pp, YaHei embedded, 26 links)"
+reports/Amazon_US_Consumer_Analytics_Visual_Portfolio.pdf,18页 A4 横版大字号麦肯锡图表与决策表独立视觉作品集 (PDF),5322180,8a94f7fc94dfbd603b27a844567cb828ce608faf8cc8ae23f89ab8fe4cd07342,DELIVERED,"VERIFIED (18pp Landscape 842x595pt, YaHei embedded)"
 reports/Amazon_US_Consumer_Analytics.html,PDF 报告可编辑 HTML 源文件,7636050,bfcfaf70c040048c9c560ff68dd443692dbf97e00457645a5e8fbe2676ea0411,DELIVERED,VERIFIED
+dashboard/tableau/Amazon_US_Consumer_Analytics_McKinsey.twbx,Tableau Public 2025.1 麦肯锡交互打包工作簿（17原生.hyper / 17工作表 / 5宽屏仪表板）,64466,c9da0087a3656f7a6af70888a6c5bc6c7bc7dabf46a170015a917b15e3b2b2c0,DELIVERED,VERIFIED (Tableau Public 2025.1 1.16s zero-error load)
 models/Amazon_US_Product_Selection_Model.xlsx,10表动态 Excel 选品盈利与13周资金模型,51877,3e08009b0f8f874b0ed00c61408aed7da0afdf6183aff5c2dfe123a605ac34c2,DELIVERED,"VERIFIED (Excel 16.0 COM: 894 formulas, 0 errors, 5-input linked)"
 dashboard/html/index.html,5页离线交互 HTML 看板（本地 Plotly.js，零CDN）,269517,ce309d178e7f5d1247614b620724557c099dac16e80299a4639a6c339a348f1b,DELIVERED,VERIFIED (Chrome desktop 1440px & mobile 430px)
 dashboard/powerbi/README.md,Power BI 聚合集市、DAX 度量库与 M 脚本套件,2124,ace2b9e68654f098a50e7686ec1163d972d5cd5fa156e74f9e79e405d12c17aa,PARTIAL (No local PBI Desktop),VERIFIED (18 CSV marts + DAX + PQ ready)
@@ -15,4 +17,4 @@ docs/interview_guide.md,求职演示路线、SQL/统计/BI/选品面试问答与
 docs/author_review_checklist.md,作者面试前亲自复核与参数验算清单,2995,9d40057617a1df1629cc0e2f0771e0d23150878415cbab3ec79a7a54fcc438f0,DELIVERED,VERIFIED
 docs/market_snapshot_template.csv,当前竞品抽样标准24列模板（无伪造数据）,344,7979fc8e724e3c94d399af354533e3b06c7811422746dac7b3b534f6f884183e,DELIVERED,VERIFIED
 notebooks/01_exploratory_and_modeling.ipynb,可复现核心分析与模型验算 Notebook（已实跑含输出）,28143,f1939a35a84b666964d34b92294d0fdb734a9c71ec68e7988daa7f382a3df342,DELIVERED,VERIFIED (nbclient executed)
-README.md,中英双语项目首页与一键复现指南,12249,2a5c164f1e4899fe44723cff4892ac3eda2de945d8d4b639d47120878deb1016,DELIVERED,VERIFIED
+README.md,中英双语项目首页与一键复现指南,12911,1c29de478444d5ec2f6cd1b66794b5df5cb539c123e15cdbf37ff8cee76eede6,DELIVERED,VERIFIED

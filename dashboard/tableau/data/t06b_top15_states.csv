@@ -1,0 +1,16 @@
+Rank_State,state_code,census_region,sample_spend_usd,active_buyers,Spend_Per_Buyer
+01. California (CA),CA,West,4242650.0,917,4627.0
+02. Texas (TX),TX,South,3186424.0,739,4312.0
+03. Florida (FL),FL,South,2614832.0,755,3463.0
+04. New York (NY),NY,Northeast,2317154.0,595,3894.0
+05. Pennsylvania (PA),PA,Northeast,2162957.0,526,4112.0
+06. Ohio (OH),OH,Midwest,1925643.0,418,4607.0
+07. Illinois (IL),IL,Midwest,1708903.0,441,3875.0
+08. North Carolina (NC),NC,South,1648069.0,395,4172.0
+09. Michigan (MI),MI,Midwest,1372474.0,316,4343.0
+10. Georgia (GA),GA,South,1209895.0,356,3399.0
+11. Virginia (VA),VA,South,1181114.0,377,3133.0
+12. Washington (WA),WA,West,1152844.0,325,3547.0
+13. Massachusetts (MA),MA,Northeast,1071049.0,281,3812.0
+14. New Jersey (NJ),NJ,Northeast,1050290.0,274,3833.0
+15. Indiana (IN),IN,Midwest,976432.0,228,4283.0
